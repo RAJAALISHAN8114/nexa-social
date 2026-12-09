@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXA SOCIAL</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#0b1024;color:white}
+header{padding:18px 5%;display:flex;justify-content:space-between;align-items:center;background:#111832;border-bottom:1px solid #29345a}
+.logo{font-size:23px;font-weight:bold;color:#b99aff}
+.logo span{color:#55c8ff}
+.menu{color:#cbd5ff;font-size:13px}
+.hero{text-align:center;padding:65px 20px 45px;background:linear-gradient(135deg,#28145e,#102d59,#0b1024)}
+.hero h1{font-size:36px;margin:0 0 15px}
+.hero h1 span{color:#b99aff}
+.hero p{color:#d1d8f5;line-height:1.7;max-width:550px;margin:0 auto 25px}
+.btn{background:linear-gradient(90deg,#7c3aed,#398bff);border:0;border-radius:10px;padding:13px 24px;color:white;font-weight:bold;font-size:15px}
+section{padding:28px 5%}
+h2{font-size:21px}
+.subtitle{color:#9eacd0;font-size:14px}
+.platforms{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.platform{background:#151e3a;border:1px solid #28365f;border-radius:13px;padding:20px 12px;text-align:center}
+.platform strong{display:block;margin-top:9px}
+.platform small{color:#aab7d8}
+.card{background:#151e3a;padding:20px;border-radius:14px;border:1px solid #28365f;margin-top:15px}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.action{background:#1b2850;padding:17px 10px;text-align:center;border-radius:10px;color:#dce5ff;font-size:14px}
+footer{text-align:center;padding:25px;color:#8795b9;font-size:12px}
+@media(min-width:700px){.platforms{grid-template-columns:repeat(4,1fr)}.actions{grid-template-columns:repeat(4,1fr)}.hero h1{font-size:48px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">NEXA<span> SOCIAL</span></div>
+<div class="menu">GROW • CONNECT • PROMOTE</div>
+</header>
+
+<div class="hero">
+<h1>Grow Smarter with <span>NEXA</span></h1>
+<p>Your digital growth and promotion platform. Discover campaigns, complete eligible tasks and manage your platform tokens in one place.</p>
+<button class="btn" onclick="document.getElementById('dashboard').scrollIntoView({behavior:'smooth'})">Explore Dashboard</button>
+</div>
+
+<section>
+<h2>Choose Your Platform</h2>
+<p class="subtitle">Explore platform-specific campaigns and tasks.</p>
+<div class="platforms">
+<div class="platform">▶️<strong>YouTube</strong><small>Video campaigns</small></div>
+<div class="platform">🔵<strong>Facebook</strong><small>Campaigns</small></div>
+<div class="platform">🎵<strong>TikTok</strong><small>Campaigns</small></div>
+<div class="platform">📸<strong>Instagram</strong><small>Campaigns</small></div>
+<div class="platform">𝕏<strong>X</strong><small>Campaigns</small></div>
+<div class="platform">🧵<strong>Threads</strong><small>Campaigns</small></div>
+<div class="platform">✈️<strong>Telegram</strong><small>Campaigns</small></div>
+</div>
+</section>
+
+<section id="dashboard">
+<h2>Your NEXA Dashboard</h2>
+<p class="subtitle">Your growth tools in one place.</p>
+<div class="card">
+<h3>Welcome to NEXA SOCIAL</h3>
+<p class="subtitle">Your account dashboard will appear here after registration and login.</p>
+</div>
+<div class="actions">
+<div class="action">➕<br>Create Campaign</div>
+<div class="action">📋<br>Available Tasks</div>
+<div class="action">📦<br>My Orders</div>
+<div class="action">🪙<br>Buy Tokens</div>
+<div class="action">💰<br>Wallet</div>
+<div class="action">💬<br>Messenger</div>
+<div class="action">🔔<br>Notifications</div>
+<div class="action">🎁<br>Rewards Center</div>
+<div class="action">📢<br>Business Suite</div>
+<div class="action">🛟<br>Support</div>
+</div>
+</section>
+
+<footer>© 2026 NEXA SOCIAL • All Rights Reserved</footer>
+</body>
+  </html>
+  
