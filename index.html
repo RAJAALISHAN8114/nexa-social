@@ -4,125 +4,658 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#100b22">
+<meta name="theme-color" content="#0b1024">
 <title>NEXA SOCIAL</title>
+
+<!-- NEXA favicon -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23b99aff'/%3E%3Cstop offset='1' stop-color='%2355c8ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M50 5 88 20v28c0 24-15 39-38 47C27 87 12 72 12 48V20z' fill='none' stroke='url(%23g)' stroke-width='7'/%3E%3Cpath d='M32 68V32l36 36V32' fill='none' stroke='url(%23g)' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#100b22;color:#fff;font-family:Arial,sans-serif}
-header{height:76px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#17102d;border-bottom:1px solid #35245b}
-.brand{display:flex;align-items:center;gap:12px}
-.brand svg{width:43px;height:43px}
-.brand-name{font-size:23px;font-weight:800;letter-spacing:1px}
-.brand-name span{color:#a78bfa}
-.menu{color:#c4b5fd;font-size:13px}
-.hero{text-align:center;padding:65px 20px 55px;background:radial-gradient(ellipse at top,#402078 0%,#21133f 42%,#100b22 100%)}
-.hero h1{font-size:38px;margin:0 0 15px}
-.hero h1 span{color:#c4a5ff}
-.hero p{max-width:570px;margin:0 auto 26px;line-height:1.8;color:#d5cbea}
-.btn{background:linear-gradient(100deg,#7c3aed,#a855f7);color:white;border:0;border-radius:10px;padding:14px 24px;font-size:15px;font-weight:bold}
-.section{padding:35px 6%}
-.section h2{font-size:23px;margin:0 0 8px}
-.sub{color:#a99cbe;font-size:14px;margin:0 0 24px}
-.platforms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
-.platform{min-height:145px;border-radius:17px;padding:20px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;box-shadow:0 7px 22px #0005;border:1px solid #ffffff22}
-.platform img{width:49px;height:49px;object-fit:contain}
-.platform strong{font-size:16px;letter-spacing:.3px}
-.youtube{background:#ff0033}
-.facebook{background:#0866ff}
-.tiktok{background:#050505;border:1px solid #333}
-.instagram{background:linear-gradient(135deg,#833ab4,#e1306c,#f77737)}
-.x{background:#000;border:1px solid #393939}
-.threads{background:#111;border:1px solid #393939}
-.telegram{background:#24a1de}
-.card{background:#1c1432;border:1px solid #39275d;border-radius:15px;padding:22px;margin-top:16px}
-.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.action{background:#21183a;border:1px solid #49326d;padding:19px 12px;border-radius:12px;text-align:center;color:#eee4ff;font-size:14px}
-.action b{display:block;margin-bottom:8px;font-size:21px}
-footer{text-align:center;color:#9384ae;padding:28px;font-size:12px;border-top:1px solid #302044}
-@media(min-width:700px){
-.platforms{grid-template-columns:repeat(4,minmax(0,1fr))}
-.actions{grid-template-columns:repeat(4,minmax(0,1fr))}
-.hero h1{font-size:48px}
+:root {
+  --bg: #0b1024;
+  --header: #111832;
+  --border: #29345a;
+  --purple: #b99aff;
+  --blue: #55c8ff;
+  --text: #f5f3ff;
+  --muted: #a5aecb;
+  --card: #151d3a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* HEADER */
+header {
+  background: var(--header);
+  border-bottom: 1px solid var(--border);
+  padding: 18px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  background: linear-gradient(100deg, var(--purple), var(--blue));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.header-icon {
+  position: relative;
+  border: 0;
+  background: transparent;
+  color: #e8e5ff;
+  font-size: 22px;
+  padding: 5px;
+}
+
+.header-icon:hover {
+  color: var(--blue);
+}
+
+.dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: #ff4e79;
+  border-radius: 50%;
+  top: 3px;
+  right: 2px;
+}
+
+/* MAIN LAYOUT */
+main {
+  width: 90%;
+  max-width: 1250px;
+  margin: auto;
+  padding-bottom: 45px;
+}
+
+section {
+  margin-top: 28px;
+}
+
+.section-title {
+  font-size: 21px;
+  font-weight: 750;
+  margin-bottom: 15px;
+}
+
+/* AD SPACES */
+.ad-space {
+  width: 100%;
+  min-height: 105px;
+  border: 1px dashed #7864b9;
+  border-radius: 13px;
+  background: linear-gradient(110deg, #171a3c, #211b49, #17233e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  color: var(--purple);
+  position: relative;
+  overflow: hidden;
+}
+
+.ad-space strong {
+  display: block;
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+.ad-space span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+/* SOCIAL PLATFORMS */
+.platform-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.platform-card {
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 13px;
+  padding: 20px 12px;
+  min-height: 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  transition: transform .2s, filter .2s;
+}
+
+.platform-card:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.12);
+}
+
+.platform-card img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.youtube { background: #e62117; }
+.facebook { background: #1877f2; }
+.tiktok { background: #080808; }
+.instagram { background: linear-gradient(135deg,#833ab4,#e1306c,#f77737); }
+.xplatform { background: #080808; }
+.threads { background: #242424; }
+.telegram { background: #229ed9; }
+
+/* BUSINESS SUITE */
+.business-card {
+  background: linear-gradient(110deg, #21194a, #30205d, #172c52);
+  border: 1px solid #65519d;
+  border-radius: 14px;
+  padding: 23px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.business-card h2 {
+  font-size: 21px;
+  margin-bottom: 7px;
+}
+
+.business-card p {
+  color: #c3bddf;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.business-button {
+  border: 0;
+  border-radius: 10px;
+  padding: 13px 24px;
+  color: #10152b;
+  background: linear-gradient(100deg, var(--purple), var(--blue));
+  font-weight: 750;
+}
+
+/* DASHBOARD OPTIONS */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.dashboard-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  min-height: 105px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--text);
+  text-align: left;
+  transition: border-color .2s, transform .2s;
+}
+
+.dashboard-card:hover {
+  border-color: var(--purple);
+  transform: translateY(-2px);
+}
+
+.dashboard-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #47316f, #1d5574);
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  flex-shrink: 0;
+}
+
+.dashboard-card strong {
+  font-size: 15px;
+}
+
+.dashboard-card small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* POPUP */
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.72);
+  z-index: 50;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-backdrop.show {
+  display: flex;
+}
+
+.modal {
+  width: 100%;
+  max-width: 410px;
+  background: #151d3a;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 24px;
+  position: relative;
+}
+
+.modal h2 {
+  color: var(--purple);
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.modal p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.close-modal {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  background: none;
+  border: 0;
+  color: white;
+  font-size: 24px;
+}
+
+/* LOADING ANIMATION */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 15px;
+  transition: opacity .5s ease, visibility .5s ease;
+}
+
+.loader.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader .logo {
+  width: 75px;
+  height: 75px;
+  animation: logoMove 1.4s ease-in-out infinite;
+}
+
+.loader strong {
+  letter-spacing: 4px;
+  font-size: 18px;
+  color: #e9ddff;
+}
+
+@keyframes logoMove {
+  0%,100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-9px) rotate(8deg); }
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 22px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* MOBILE */
+@media (max-width: 650px) {
+  header {
+    padding: 15px 5%;
+  }
+
+  .brand-name {
+    font-size: 19px;
+  }
+
+  .logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .header-actions {
+    gap: 10px;
+  }
+
+  main {
+    width: 90%;
+  }
+
+  .platform-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .platform-card {
+    min-height: 105px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-card {
+    padding: 15px 10px;
+    min-height: 105px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+  }
+
+  .dashboard-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .dashboard-card strong {
+    font-size: 13px;
+  }
+
+  .business-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .business-button {
+    width: 100%;
+  }
 }
 </style>
 </head>
+
 <body>
 
-<header>
-<div class="brand">
-<svg viewBox="0 0 100 100" fill="none" aria-label="NEXA shield logo">
-<path d="M50 5L88 19V49C88 72 72 88 50 96C28 88 12 72 12 49V19L50 5Z" stroke="#A78BFA" stroke-width="7"/>
-<path d="M31 69V31L69 69V31" stroke="#C4B5FD" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-<div class="brand-name">NEXA <span>SOCIAL</span></div>
+<!-- LOADING SCREEN -->
+<div class="loader" id="loader">
+  <svg class="logo" viewBox="0 0 100 100" fill="none">
+    <defs>
+      <linearGradient id="nexaGradient" x1="10" y1="10" x2="90" y2="90">
+        <stop stop-color="#b99aff"/>
+        <stop offset="1" stop-color="#55c8ff"/>
+      </linearGradient>
+    </defs>
+    <path d="M50 5 88 20v28c0 24-15 39-38 47C27 87 12 72 12 48V20L50 5Z"
+      stroke="url(#nexaGradient)" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M32 68V32l36 36V32"
+      stroke="url(#nexaGradient)" stroke-width="8"
+      stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <strong>NEXA SOCIAL</strong>
 </div>
-<div class="menu">GROW • CONNECT • PROMOTE</div>
+
+<header>
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 100 100" fill="none">
+      <defs>
+        <linearGradient id="brandGradient" x1="10" y1="10" x2="90" y2="90">
+          <stop stop-color="#b99aff"/>
+          <stop offset="1" stop-color="#55c8ff"/>
+        </linearGradient>
+      </defs>
+      <path d="M50 5 88 20v28c0 24-15 39-38 47C27 87 12 72 12 48V20L50 5Z"
+        stroke="url(#brandGradient)" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M32 68V32l36 36V32"
+        stroke="url(#brandGradient)" stroke-width="8"
+        stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="brand-name">NEXA SOCIAL</div>
+  </div>
+
+  <div class="header-actions">
+    <button class="header-icon" aria-label="Notifications"
+      onclick="openModal('Notifications','Your notifications will appear here.')">
+      ♧<span class="dot"></span>
+    </button>
+    <button class="header-icon" aria-label="Rewards Center"
+      onclick="openModal('Rewards Center','Your Reward Points and referral rewards will appear here.')">🎁</button>
+    <button class="header-icon" aria-label="More Options"
+      onclick="openModal('More Options','Profile, Settings, Privacy, Security, History, Help and Logout.')">☰</button>
+  </div>
 </header>
 
-<div class="hero">
-<h1>Welcome to <span>NEXA SOCIAL</span></h1>
-<p>A professional platform for managing eligible promotion campaigns, tasks and platform tokens.</p>
-<button class="btn" onclick="document.getElementById('platforms').scrollIntoView({behavior:'smooth'})">Explore Platforms</button>
+<main>
+
+  <!-- TOP AD SPACE -->
+  <section>
+    <div class="ad-space">
+      <div>
+        <strong>TOP AD SPACE</strong>
+        <span>Advertisement Placement 1</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL PLATFORMS -->
+  <section>
+    <h2 class="section-title">Social Media Platforms</h2>
+
+    <div class="platform-grid">
+      <button class="platform-card youtube" onclick="openModal('YouTube','YouTube campaigns and eligible tasks will appear here.')">
+        <img src="https://cdn.simpleicons.org/youtube/FFFFFF" alt="YouTube">
+        <span>YouTube</span>
+      </button>
+
+      <button class="platform-card facebook" onclick="openModal('Facebook','Facebook campaigns and eligible tasks will appear here.')">
+        <img src="https://cdn.simpleicons.org/facebook/FFFFFF" alt="Facebook">
+        <span>Facebook</span>
+      </button>
+
+      <button class="platform-card tiktok" onclick="openModal('TikTok','TikTok campaigns and eligible tasks will appear here.')">
+        <img src="https://cdn.simpleicons.org/tiktok/FFFFFF" alt="TikTok">
+        <span>TikTok</span>
+      </button>
+
+      <button class="platform-card instagram" onclick="openModal('Instagram','Instagram campaigns and eligible tasks will appear here.')">
+        <img src="https://cdn.simpleicons.org/instagram/FFFFFF" alt="Instagram">
+        <span>Instagram</span>
+      </button>
+
+      <button class="platform-card xplatform" onclick="openModal('X','X campaigns and eligible tasks will appear here.')">
+        <img src="https://cdn.simpleicons.org/x/FFFFFF" alt="X">
+        <span>X</span>
+      </button>
+
+      <button class="platform-card threads" onclick="openModal('Threads','Threads campaigns and eligible tasks will appear here.')">
+        <img src="https://cdn.simpleicons.org/threads/FFFFFF" alt="Threads">
+        <span>Threads</span>
+      </button>
+
+      <button class="platform-card telegram" onclick="openModal('Telegram','Telegram campaigns and eligible tasks will appear here.')">
+        <img src="https://cdn.simpleicons.org/telegram/FFFFFF" alt="Telegram">
+        <span>Telegram</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- BUSINESS SUITE -->
+  <section>
+    <div class="business-card">
+      <div>
+        <h2>Business Suite</h2>
+        <p>Create and manage your paid advertisements.<br>Standard advertising price: PKR 500 per day.</p>
+      </div>
+      <button class="business-button"
+        onclick="openModal('Business Suite','Ad creation, payment, review, scheduling and My Ads will be connected to the backend.')">
+        Open Business Suite
+      </button>
+    </div>
+  </section>
+
+  <!-- CENTER AD SPACE: ABOVE 8 DASHBOARD OPTIONS -->
+  <section>
+    <div class="ad-space">
+      <div>
+        <strong>CENTER AD SPACE</strong>
+        <span>Advertisement Placement 2</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXACTLY EIGHT DASHBOARD OPTIONS -->
+  <section>
+    <h2 class="section-title">Main Dashboard</h2>
+
+    <div class="dashboard-grid">
+      <button class="dashboard-card" onclick="openModal('Create Campaign','Campaign creation will be connected to the backend.')">
+        <span class="dashboard-icon">✚</span>
+        <span><strong>Create Campaign</strong><small>Start a new campaign</small></span>
+      </button>
+
+      <button class="dashboard-card" onclick="openModal('Available Tasks','Eligible available tasks will appear here.')">
+        <span class="dashboard-icon">▤</span>
+        <span><strong>Available Tasks</strong><small>Explore available tasks</small></span>
+      </button>
+
+      <button class="dashboard-card" onclick="openModal('My Orders','Your campaign and order history will appear here.')">
+        <span class="dashboard-icon">▣</span>
+        <span><strong>My Orders</strong><small>Manage your orders</small></span>
+      </button>
+
+      <button class="dashboard-card" onclick="openModal('Buy Tokens','Choose a platform and purchase tokens after payment verification.')">
+        <span class="dashboard-icon">◉</span>
+        <span><strong>Buy Tokens</strong><small>Purchase platform tokens</small></span>
+      </button>
+
+      <button class="dashboard-card" onclick="openModal('Wallet','Your earned and purchased token balances will appear here.')">
+        <span class="dashboard-icon">▤</span>
+        <span><strong>Wallet</strong><small>Balances and transactions</small></span>
+      </button>
+
+      <button class="dashboard-card" onclick="openModal('Messenger','Your private conversations will appear here.')">
+        <span class="dashboard-icon">✉</span>
+        <span><strong>Messenger</strong><small>Chat and messages</small></span>
+      </button>
+
+      <button class="dashboard-card" onclick="openModal('Invite','Your unique referral link and Reward Points will appear here.')">
+        <span class="dashboard-icon">♧</span>
+        <span><strong>Invite</strong><small>Invite and earn rewards</small></span>
+      </button>
+
+      <button class="dashboard-card" onclick="openModal('Support','Create and manage your support tickets here.')">
+        <span class="dashboard-icon">?</span>
+        <span><strong>Support</strong><small>Get help and assistance</small></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- BOTTOM AD SPACE -->
+  <section>
+    <div class="ad-space">
+      <div>
+        <strong>BOTTOM AD SPACE</strong>
+        <span>Advertisement Placement 3</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 NEXA SOCIAL. All rights reserved.
+</footer>
+
+<!-- SIMPLE INTERACTION MODAL -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="close-modal" onclick="closeModal()" aria-label="Close">×</button>
+    <h2 id="modalTitle">NEXA SOCIAL</h2>
+    <p id="modalMessage"></p>
+  </div>
 </div>
 
-<section class="section" id="platforms">
-<h2>Choose Your Platform</h2>
-<p class="sub">Select a platform to explore its campaigns and tasks.</p>
+<script>
+function openModal(title, message) {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalMessage").textContent = message;
+  document.getElementById("modalBackdrop").classList.add("show");
+}
 
-<div class="platforms">
-<div class="platform youtube">
-<img src="https://cdn.simpleicons.org/youtube/ffffff" alt="YouTube official logo">
-<strong>YouTube</strong>
-</div>
-<div class="platform facebook">
-<img src="https://cdn.simpleicons.org/facebook/ffffff" alt="Facebook official logo">
-<strong>Facebook</strong>
-</div>
-<div class="platform tiktok">
-<img src="https://cdn.simpleicons.org/tiktok/ffffff" alt="TikTok official logo">
-<strong>TikTok</strong>
-</div>
-<div class="platform instagram">
-<img src="https://cdn.simpleicons.org/instagram/ffffff" alt="Instagram official logo">
-<strong>Instagram</strong>
-</div>
-<div class="platform x">
-<img src="https://cdn.simpleicons.org/x/ffffff" alt="X official logo">
-<strong>X</strong>
-</div>
-<div class="platform threads">
-<img src="https://cdn.simpleicons.org/threads/ffffff" alt="Threads official logo">
-<strong>Threads</strong>
-</div>
-<div class="platform telegram">
-<img src="https://cdn.simpleicons.org/telegram/ffffff" alt="Telegram official logo">
-<strong>Telegram</strong>
-</div>
-</div>
-</section>
+function closeModal() {
+  document.getElementById("modalBackdrop").classList.remove("show");
+}
 
-<section class="section">
-<h2>NEXA Dashboard</h2>
-<p class="sub">Your platform tools in one place.</p>
-<div class="card">
-<h3>Welcome to NEXA SOCIAL</h3>
-<p class="sub">Your account dashboard will be available after registration and login are connected.</p>
-</div>
-<div class="actions">
-<div class="action"><b>＋</b>Create Campaign</div>
-<div class="action"><b>▤</b>Available Tasks</div>
-<div class="action"><b>▣</b>My Orders</div>
-<div class="action"><b>◈</b>Buy Tokens</div>
-<div class="action"><b>◇</b>Wallet</div>
-<div class="action"><b>✉</b>Messenger</div>
-<div class="action"><b>♧</b>Notifications</div>
-<div class="action"><b>★</b>Rewards Center</div>
-<div class="action"><b>▣</b>Business Suite</div>
-<div class="action"><b>?</b>Support</div>
-</div>
-</section>
+function closeModalOutside(event) {
+  if (event.target.id === "modalBackdrop") {
+    closeModal();
+  }
+}
 
-<footer>© 2026 NEXA SOCIAL • All Rights Reserved</footer>
+window.addEventListener("load", function() {
+  setTimeout(function() {
+    document.getElementById("loader").classList.add("hide");
+  }, 1200);
+});
+</script>
+
 </body>
   </html>
-                                        
+  
