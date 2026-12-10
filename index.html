@@ -820,3 +820,288 @@ document.getElementById("registerForm").addEventListener("submit", function(e) {
 
 </body>
 </html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Account Verification | NEXA SOCIAL</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #090817;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* TOP HEADER */
+
+header {
+    padding: 20px 6%;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border-bottom: 1px solid #30234b;
+    background: #100c20;
+}
+
+.small-logo {
+    width: 48px;
+    height: 48px;
+    border: 1px solid #a78bfa;
+    border-radius: 13px;
+    background: #291653;
+    color: #c4b5fd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.brand-name {
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.brand-intro {
+    color: #b9a7e8;
+    font-size: 11px;
+    margin-top: 5px;
+    letter-spacing: 1px;
+}
+
+/* VERIFICATION FORM */
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 16px;
+}
+
+.verification-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 32px 27px;
+    background: #151126;
+    border: 1px solid #39285c;
+    border-radius: 18px;
+    box-shadow: 0 15px 45px #0005;
+}
+
+.verification-card h2 {
+    text-align: center;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #a99bc7;
+    font-size: 13px;
+    margin-bottom: 22px;
+    line-height: 1.6;
+}
+
+.verification-info {
+    text-align: center;
+    color: #b9a7e8;
+    font-size: 13px;
+    margin-bottom: 25px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+#contactDisplay {
+    color: white;
+    font-weight: bold;
+}
+
+.input-group {
+    margin-bottom: 17px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: #ddd3f5;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px;
+    background: #0d0a19;
+    border: 1px solid #44345f;
+    border-radius: 9px;
+    color: white;
+    outline: none;
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+.input-group input:focus {
+    border-color: #a78bfa;
+}
+
+.verify-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(90deg, #7c3aed, #a855f7);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.resend {
+    text-align: center;
+    margin-top: 22px;
+    color: #aaa0c0;
+    font-size: 13px;
+}
+
+.resend a {
+    color: #c4a7ff;
+    text-decoration: none;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 18px 10px;
+    border-top: 1px solid #30234b;
+    color: #9287aa;
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+footer strong {
+    color: #c4b5fd;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 480px) {
+    header {
+        padding: 17px 5%;
+    }
+
+    .brand-name {
+        font-size: 18px;
+    }
+
+    .verification-card {
+        padding: 27px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP LOGO, NAME AND INTRO -->
+
+<header>
+    <div class="small-logo">N</div>
+
+    <div>
+        <div class="brand-name">NEXA SOCIAL</div>
+        <div class="brand-intro">SOCIAL SUPPORT PLATFORM</div>
+    </div>
+</header>
+
+<!-- VERIFICATION PAGE -->
+
+<main>
+
+    <div class="verification-card">
+
+        <h2>Verify Your Account</h2>
+
+        <p class="subtitle">
+            One more step to join NEXA SOCIAL
+        </p>
+
+        <div class="verification-info">
+            Verification code will be sent to:
+            <br>
+            <span id="contactDisplay">Your Phone or Email</span>
+        </div>
+
+        <form id="verificationForm">
+
+            <div class="input-group">
+                <label>Verification Code</label>
+
+                <input
+                    type="text"
+                    name="verificationCode"
+                    placeholder="Enter 6-digit code"
+                    inputmode="numeric"
+                    maxlength="6"
+                    pattern="[0-9]{6}"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="verify-btn">
+                VERIFY ACCOUNT
+            </button>
+
+        </form>
+
+        <div class="resend">
+            Didn't receive the code?
+            <a href="#" onclick="resendCode(); return false;">
+                Resend Code
+            </a>
+        </div>
+
+    </div>
+
+</main>
+
+<!-- COPYRIGHT FOOTER -->
+
+<footer>
+    © Copyright 2026 NEXA SOCIAL. All Rights Reserved.
+    <br>
+    Made by <strong>SHANZ TECHNOLOGY</strong>
+</footer>
+
+<script>
+
+document.getElementById("verificationForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    alert("Verification will be activated after backend connection.");
+});
+
+function resendCode() {
+    alert("Resend verification code will be activated after backend connection.");
+}
+
+</script>
+
+</body>
+</html>
