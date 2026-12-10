@@ -748,9 +748,160 @@ footer strong{color:#c4b5fd}
 
 <!-- HOME DASHBOARD -->
  
+<style>
+/* HOME DASHBOARD LAYOUT */
+#homeDashboardPage {
+  display: none;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+#homeDashboardPage.active {
+  display: flex;
+}
+
+/* HEADER ALWAYS VISIBLE */
+#homeDashboardPage .home-header {
+  position: relative;
+  top: auto;
+  flex: 0 0 auto;
+  z-index: 20;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* SCROLLABLE HOME CONTENT */
+#homeDashboardPage .home-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: 12px;
+}
+
+/* TOP RECTANGLE ADVERTISEMENT */
+#homeDashboardPage .home-ad-wide {
+  width: 100%;
+  min-height: 90px;
+  box-sizing: border-box;
+  margin: 14px 0 20px;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 1px dashed #8054d8;
+  border-radius: 14px;
+  background: #151126;
+  color: #bda6ef;
+}
+
+/* PLATFORM GRID */
+#homeDashboardPage .platform-card {
+  aspect-ratio: 1 / 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+#homeDashboardPage .platform-card svg {
+  width: 28px;
+  height: 28px;
+  max-width: 28px;
+  max-height: 28px;
+  flex: 0 0 28px;
+}
+
+/* TWITTER SKY BLUE */
+#homeDashboardPage .platform-card.twitter svg {
+  fill: #1DA1F2;
+}
+
+/* BUSINESS SUITE REMAINS RECTANGULAR */
+#homeDashboardPage .business-suite {
+  width: 100%;
+  min-height: 85px;
+  box-sizing: border-box;
+  aspect-ratio: auto;
+}
+
+/* SQUARE ADVERTISEMENT */
+#homeDashboardPage .square-advertisement {
+  width: min(100%, 280px);
+  aspect-ratio: 1 / 1;
+  margin: 20px auto;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 15px;
+  border: 1px dashed #8054d8;
+  border-radius: 16px;
+  background: #151126;
+  color: #bda6ef;
+}
+
+/* FOOTER */
+#homeDashboardPage .home-footer {
+  padding: 18px 8px;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* FACEBOOK-STYLE BOTTOM NAVIGATION */
+#homeDashboardPage .bottom-nav {
+  flex: 0 0 auto;
+  position: relative;
+  bottom: auto;
+  width: 100%;
+  min-height: 62px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 30;
+  box-sizing: border-box;
+}
+
+#homeDashboardPage .bottom-nav-button {
+  flex: 1;
+  min-width: 0;
+  min-height: 58px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: 0;
+  color: #a9a4bb;
+  font-size: 11px;
+}
+
+#homeDashboardPage .bottom-nav-button svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#homeDashboardPage .bottom-nav-button.active {
+  color: #a879ff;
+}
+</style>
+
 <section id="homeDashboardPage" class="page">
 
-  <!-- NEXA SOCIAL HEADER -->
+  <!-- FIXED TOP HEADER -->
   <header class="home-header" id="homeHeader">
     <div class="small-logo">N</div>
 
@@ -762,24 +913,31 @@ footer strong{color:#c4b5fd}
     <button class="home-icon-btn"
       onclick="showMessage('Notifications will be available in the next development step.')"
       aria-label="Notifications">
-      <svg viewBox="0 0 24 24" width="23" height="23" fill="none"
-        stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <svg viewBox="0 0 24 24" width="22" height="22"
+        fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round">
         <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
         <path d="M10 21h4"/>
       </svg>
     </button>
 
-    <button class="home-icon-btn" onclick="openHomeMenu()" aria-label="Menu">☰</button>
+    <button class="home-icon-btn"
+      onclick="openHomeMenu()" aria-label="Menu">☰</button>
   </header>
 
   <div class="home-scroll" id="homeScrollArea">
+
+    <!-- TOP RECTANGLE ADVERTISEMENT -->
+    <div class="home-ad-wide">
+      BUSINESS ADVERTISEMENT AREA
+    </div>
 
     <!-- SOCIAL PLATFORMS -->
     <h3 class="section-heading">Social Platforms</h3>
 
     <div class="platform-grid">
 
-      <button class="platform-card youtube" style="aspect-ratio:1/1"
+      <button class="platform-card youtube"
         onclick="openPlatform('YouTube')">
         <svg viewBox="0 0 48 48" fill="white" aria-label="YouTube">
           <rect x="3" y="9" width="42" height="30" rx="9"/>
@@ -788,7 +946,7 @@ footer strong{color:#c4b5fd}
         YouTube
       </button>
 
-      <button class="platform-card facebook" style="aspect-ratio:1/1"
+      <button class="platform-card facebook"
         onclick="openPlatform('Facebook')">
         <svg viewBox="0 0 48 48" fill="white" aria-label="Facebook">
           <path d="M28 44V26h6l1-7h-7v-4c0-2 1-3 3-3h4V6c-2 0-4-1-6-1-6 0-10 4-10 10v4h-6v7h6v18z"/>
@@ -796,9 +954,10 @@ footer strong{color:#c4b5fd}
         Facebook
       </button>
 
-      <button class="platform-card tiktok" style="aspect-ratio:1/1"
+      <button class="platform-card tiktok"
         onclick="openPlatform('TikTok')">
-        <svg viewBox="0 0 48 48" fill="none" stroke-width="4" stroke-linecap="round">
+        <svg viewBox="0 0 48 48" fill="none"
+          stroke-width="4" stroke-linecap="round">
           <path d="M27 5v25a9 9 0 1 1-9-9" stroke="#25f4ee"/>
           <path d="M27 5c1 8 6 12 13 13" stroke="#fe2c55"/>
           <path d="M24 5v25a9 9 0 1 1-9-9" stroke="white"/>
@@ -806,9 +965,10 @@ footer strong{color:#c4b5fd}
         TikTok
       </button>
 
-      <button class="platform-card instagram" style="aspect-ratio:1/1"
+      <button class="platform-card instagram"
         onclick="openPlatform('Instagram')">
-        <svg viewBox="0 0 48 48" fill="none" stroke="white" stroke-width="3">
+        <svg viewBox="0 0 48 48" fill="none"
+          stroke="white" stroke-width="3">
           <rect x="6" y="6" width="36" height="36" rx="10"/>
           <circle cx="24" cy="24" r="9"/>
           <circle cx="35" cy="13" r="2" fill="white" stroke="none"/>
@@ -816,7 +976,7 @@ footer strong{color:#c4b5fd}
         Instagram
       </button>
 
-      <button class="platform-card x-platform" style="aspect-ratio:1/1"
+      <button class="platform-card x-platform"
         onclick="openPlatform('X')">
         <svg viewBox="0 0 48 48" fill="white">
           <path d="M7 6h10l24 36H31z"/>
@@ -825,23 +985,25 @@ footer strong{color:#c4b5fd}
         X
       </button>
 
-      <button class="platform-card twitter" style="aspect-ratio:1/1"
+      <!-- TWITTER SKY BLUE -->
+      <button class="platform-card twitter"
         onclick="openPlatform('Twitter')">
-        <svg viewBox="0 0 48 48" fill="white" aria-label="Twitter">
+        <svg viewBox="0 0 48 48" fill="#1DA1F2" aria-label="Twitter">
           <path d="M43 12a16 16 0 0 1-5 1.4 8.5 8.5 0 0 0 3.7-4.7 17 17 0 0 1-5.4 2.1 8.4 8.4 0 0 0-14.5 7.7A24 24 0 0 1 5 9.6a8.4 8.4 0 0 0 2.6 11.2 8 8 0 0 1-3.8-1v.1a8.4 8.4 0 0 0 6.7 8.2 8.5 8.5 0 0 1-3.8.1 8.4 8.4 0 0 0 7.8 5.8A17 17 0 0 1 2 37.5a24 24 0 0 0 13 3.8c15.6 0 24.2-13 24.2-24.2v-1.1A17 17 0 0 0 43 12z"/>
         </svg>
         Twitter
       </button>
 
-      <button class="platform-card threads" style="aspect-ratio:1/1"
+      <button class="platform-card threads"
         onclick="openPlatform('Threads')">
-        <svg viewBox="0 0 48 48" fill="none" stroke="white" stroke-width="3">
+        <svg viewBox="0 0 48 48" fill="none"
+          stroke="white" stroke-width="3">
           <path d="M34 17C32 9 26 6 20 7 10 8 7 17 8 27c1 11 8 16 17 14 8-2 12-9 10-16-2-8-12-10-17-5-4 5-1 11 5 11 5 0 8-4 8-9 0-8-5-12-12-12"/>
         </svg>
         Threads
       </button>
 
-      <button class="platform-card telegram" style="aspect-ratio:1/1"
+      <button class="platform-card telegram"
         onclick="openPlatform('Telegram')">
         <svg viewBox="0 0 48 48" fill="white">
           <path d="M43 7L5 22c-3 1-3 3 0 4l9 3 4 12c1 3 3 3 5 1l5-6 10 7c2 1 4 0 4-3l5-30c1-3-1-4-4-3zM18 28l19-14-15 18-1 6z"/>
@@ -852,23 +1014,30 @@ footer strong{color:#c4b5fd}
     </div>
 
     <!-- BUSINESS SUITE RECTANGLE -->
-    <button class="business-suite" onclick="openPlatform('Business Suite')">
+    <button class="business-suite"
+      onclick="openPlatform('Business Suite')">
       <span class="business-icon">B</span>
       <span style="text-align:left">
         <span class="business-title">Business Suite</span>
-        <span class="business-subtitle">Promote your business with NEXA</span>
+        <span class="business-subtitle">
+          Promote your business with NEXA
+        </span>
       </span>
     </button>
 
-    <!-- SQUARE ADVERTISEMENT AREA -->
-    <div style="width:min(100%,280px); aspect-ratio:1/1; margin:20px auto; display:flex; align-items:center; justify-content:center; text-align:center; border:1px dashed #8054d8; border-radius:16px; background:#151126; color:#bda6ef; box-sizing:border-box; padding:15px;">
+    <!-- SQUARE ADVERTISEMENT -->
+    <div class="square-advertisement">
       <div>
-        <div style="font-size:22px; margin-bottom:10px;">ADVERTISEMENT</div>
-        <div style="font-size:13px;">Your advertisement will appear here</div>
+        <div style="font-size:19px; margin-bottom:10px;">
+          ADVERTISEMENT
+        </div>
+        <div style="font-size:13px;">
+          Your advertisement will appear here
+        </div>
       </div>
     </div>
 
-    <!-- COPYRIGHT FOOTER -->
+    <!-- FOOTER -->
     <footer class="home-footer">
       © Copyright 2026 NEXA SOCIAL. All Rights Reserved.<br>
       Made by <strong>SHANZ TECHNOLOGY</strong>
@@ -876,29 +1045,46 @@ footer strong{color:#c4b5fd}
 
   </div>
 
-  <!-- BOTTOM NAVIGATION -->
+  <!-- FACEBOOK-STYLE BOTTOM NAVIGATION -->
   <nav class="bottom-nav">
+
     <button class="bottom-nav-button active"
       onclick="showPage('homeDashboardPage')">
-      ⌂<span>Home</span>
+      <svg viewBox="0 0 24 24">
+        <path d="M3 10.5L12 3l9 7.5"/>
+        <path d="M5.5 9.5V21h13V9.5"/>
+        <path d="M9.5 21v-7h5v7"/>
+      </svg>
+      <span>Home</span>
     </button>
 
     <button class="bottom-nav-button"
       onclick="openPlatform('Message')">
-      💬<span>Message</span>
+      <svg viewBox="0 0 24 24">
+        <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>
+      </svg>
+      <span>Message</span>
     </button>
 
     <button class="bottom-nav-button"
       onclick="showMessage('Notifications will be available in the next development step.')">
-      ♧<span>Notification</span>
+      <svg viewBox="0 0 24 24">
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+        <path d="M10 21h4"/>
+      </svg>
+      <span>Notification</span>
     </button>
 
     <button class="bottom-nav-button"
       onclick="openPlatform('My Profile')">
-      ♙<span>Profile</span>
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4 21a8 8 0 0 1 16 0"/>
+      </svg>
+      <span>Profile</span>
     </button>
-  </nav>
 
+  </nav>
 </section>
 
 <script>
@@ -1060,5 +1246,5 @@ window.addEventListener("load", function() {
 });
 </script>
 </body>
- </html>
+     </html>
  
