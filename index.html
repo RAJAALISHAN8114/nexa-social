@@ -840,22 +840,198 @@ footer strong{color:#c4b5fd}
  <div class="home-menu-grid">
 
   <button class="home-menu-item" onclick="openPlatform('My Profile')">
-   <span class="menu-emoji">👤</span>
-   <span><span class="menu-item-name">My Pro
+  . <span class="menu-item-name">
 
-    
-window.addEventListener("load", function () {
-  setTimeout(function () {
-    const splash = document.getElementById("splashScreen");
-    const nextPage = document.getElementById("previewPage");
+   
+</span>
+</button>
 
-    if (splash) {
-      splash.style.display = "none";
-    }
+<button class="home-menu-item" onclick="openPlatform('My Wallet')">
+ <span class="menu-emoji">🪙</span>
+ <span><span class="menu-item-name">My Wallet</span><span class="menu-item-sub">Tokens and balance</span></span>
+</button>
 
-    if (nextPage) {
-      nextPage.style.display = "block";
-    }
-  }, 2000);
+<button class="home-menu-item" onclick="openPlatform('Rewards Center')">
+ <span class="menu-emoji">🎁</span>
+ <span><span class="menu-item-name">Rewards</span><span class="menu-item-sub">Your reward points</span></span>
+</button>
+
+<button class="home-menu-item" onclick="openPlatform('Invite Friends')">
+ <span class="menu-emoji">🤝</span>
+ <span><span class="menu-item-name">Invite Friends</span><span class="menu-item-sub">Invite and earn</span></span>
+</button>
+
+<button class="home-menu-item" onclick="openPlatform('Messages')">
+ <span class="menu-emoji">💬</span>
+ <span><span class="menu-item-name">Messages</span><span class="menu-item-sub">Chat with friends</span></span>
+</button>
+
+<button class="home-menu-item" onclick="openPlatform('Activity History')">
+ <span class="menu-emoji">📋</span>
+ <span><span class="menu-item-name">Activity History</span><span class="menu-item-sub">Your recent activity</span></span>
+</button>
+
+<button class="home-menu-item" onclick="openPlatform('Settings')">
+ <span class="menu-emoji">⚙️</span>
+ <span><span class="menu-item-name">Settings</span><span class="menu-item-sub">Account preferences</span></span>
+</button>
+
+<button class="home-menu-item" onclick="openPlatform('Help and Support')">
+ <span class="menu-emoji">❓</span>
+ <span><span class="menu-item-name">Help & Support</span><span class="menu-item-sub">Get assistance</span></span>
+</button>
+
+</div>
+
+<div class="home-footer">
+ © Copyright 2026 NEXA SOCIAL. All Rights Reserved.<br>
+ Made by <strong>SHANZ TECHNOLOGY</strong>
+</div>
+</div>
+
+<nav class="bottom-nav">
+ <button class="bottom-nav-button active" onclick="showPage('homeDashboardPage')">⌂<span>Home</span></button>
+ <button class="bottom-nav-button" onclick="openPlatform('Explore')">⌕<span>Explore</span></button>
+ <button class="bottom-nav-button" onclick="openPlatform('Rewards Center')">🎁<span>Rewards</span></button>
+ <button class="bottom-nav-button" onclick="openPlatform('My Profile')">♙<span>Profile</span></button>
+</nav>
+</section>
+
+<script>
+let currentContact = "";
+let usernameMode = "auto";
+
+function showPage(pageId) {
+ document.querySelectorAll(".page").forEach(page => {
+  page.classList.remove("active");
+ });
+ const page = document.getElementById(pageId);
+ if (page) page.classList.add("active");
+}
+
+function showMessage(message) {
+ alert(message);
+}
+
+function openPlatform(name) {
+ showMessage(name + " section will be developed in the next step.");
+}
+
+function openHomeMenu() {
+ showMessage("Dashboard menu");
+}
+
+function prepareProfile() {
+ document.getElementById("userId").value =
+ "NX" + Math.floor(10000000 + Math.random() * 90000000);
+ setMode("auto");
+}
+
+function setMode(mode) {
+ usernameMode = mode;
+ document.getElementById("autoBtn").classList.toggle("active", mode === "auto");
+ document.getElementById("customBtn").classList.toggle("active", mode === "custom");
+
+ const username = document.getElementById("username");
+ username.readOnly = mode === "auto";
+
+ if (mode === "auto") {
+  username.value = "NexaUser" + Math.floor(10000 + Math.random() * 90000);
+ } else {
+  username.value = "";
+ }
+}
+
+document.getElementById("photo").addEventListener("change", function(event) {
+ const file = event.target.files[0];
+ if (file) {
+  document.getElementById("preview").src = URL.createObjectURL(file);
+ }
 });
-    
+
+function completeProfile() {
+ const name = document.getElementById("fullName").value.trim();
+ const gender = document.getElementById("gender").value;
+ const username = document.getElementById("username").value.trim();
+
+ if (!name || !gender || !username) {
+  document.getElementById("profileMessage").textContent =
+   "Please complete all required fields.";
+  return;
+ }
+
+ localStorage.setItem("nexaName", name);
+ localStorage.setItem("nexaUsername", username);
+ localStorage.setItem("nexaUserId", document.getElementById("userId").value);
+
+ document.getElementById("profileMessage").textContent =
+  "Profile saved on this device.";
+
+ setTimeout(() => showPage("homeDashboardPage"), 700);
+}
+
+function resendCode() {
+ showMessage("Demo mode: real verification is not connected yet.");
+}
+
+document.getElementById("registerForm").addEventListener("submit", function(event) {
+ event.preventDefault();
+ const data = new FormData(this);
+
+ if (data.get("password") !== data.get("confirmPassword")) {
+  showMessage("Passwords do not match.");
+  return;
+ }
+
+ currentContact = data.get("contact");
+ document.getElementById("contactDisplay").textContent = currentContact;
+ showPage("verificationPage");
+});
+
+document.getElementById("verificationForm").addEventListener("submit", function(event) {
+ event.preventDefault();
+ const code = new FormData(this).get("verificationCode");
+
+ if (!/^[0-9]{6}$/.test(code)) {
+  showMessage("Enter a valid 6-digit code.");
+  return;
+ }
+
+ prepareProfile();
+ showPage("profileSetupPage");
+});
+
+document.getElementById("loginForm").addEventListener("submit", function(event) {
+ event.preventDefault();
+
+ if (!localStorage.getItem("nexaName")) {
+  showMessage("Please create an account and complete your profile first.");
+  return;
+ }
+
+ if (document.getElementById("rememberMe").checked) {
+  localStorage.setItem("nexaRemember", "yes");
+ }
+
+ showPage("homeDashboardPage");
+});
+
+window.addEventListener("load", function() {
+ setTimeout(function() {
+  document.getElementById("splash").style.display = "none";
+
+  if (localStorage.getItem("nexaRemember") === "yes" &&
+      localStorage.getItem("nexaName")) {
+   showPage("homeDashboardPage");
+  } else {
+   showPage("loginPage");
+  }
+ }, 2000);
+});
+</script>
+
+</body>
+</html>
+
+
+
