@@ -20,7 +20,8 @@ body {
     min-height: 100vh;
 }
 
-/* FIRST SPLASH PAGE */
+/* SPLASH PAGE */
+
 #splash {
     position: fixed;
     inset: 0;
@@ -63,8 +64,10 @@ body {
     letter-spacing: 1px;
 }
 
-/* LOGIN PAGE */
-#mainPage {
+/* LOGIN AND REGISTER PAGES */
+
+#mainPage,
+#registerPage {
     display: none;
     min-height: 100vh;
     flex-direction: column;
@@ -107,6 +110,8 @@ header {
     letter-spacing: 1px;
 }
 
+/* FORM AREA */
+
 main {
     flex: 1;
     display: flex;
@@ -115,7 +120,8 @@ main {
     padding: 35px 16px;
 }
 
-.login-card {
+.login-card,
+.register-card {
     width: 100%;
     max-width: 420px;
     padding: 32px 27px;
@@ -125,7 +131,8 @@ main {
     box-shadow: 0 15px 45px #0005;
 }
 
-.login-card h2 {
+.login-card h2,
+.register-card h2 {
     text-align: center;
     font-size: 25px;
     margin-bottom: 8px;
@@ -164,7 +171,8 @@ main {
     border-color: #a78bfa;
 }
 
-.login-btn {
+.login-btn,
+.register-btn {
     width: 100%;
     padding: 14px;
     margin-top: 8px;
@@ -196,6 +204,8 @@ main {
     font-size: 13px;
 }
 
+/* FOOTER */
+
 footer {
     text-align: center;
     padding: 18px 10px;
@@ -209,10 +219,14 @@ footer strong {
     color: #c4b5fd;
 }
 
+/* ANIMATION */
+
 @keyframes fadeIn {
     from { opacity: 0; }
     to { opacity: 1; }
 }
+
+/* MOBILE RESPONSIVE */
 
 @media (max-width: 480px) {
     header {
@@ -223,7 +237,8 @@ footer strong {
         font-size: 18px;
     }
 
-    .login-card {
+    .login-card,
+    .register-card {
         padding: 27px 20px;
     }
 }
@@ -232,34 +247,56 @@ footer strong {
 
 <body>
 
-<!-- FIRST PAGE: 2 SECONDS -->
+<!-- FIRST PAGE: SPLASH SCREEN -->
+
 <div id="splash">
+
     <div class="logo-placeholder">N</div>
-    <div class="splash-name">NEXA SOCIAL</div>
-    <div class="splash-by">BY SHANZ TECHNOLOGY</div>
+
+    <div class="splash-name">
+        NEXA SOCIAL
+    </div>
+
+    <div class="splash-by">
+        BY SHANZ TECHNOLOGY
+    </div>
+
 </div>
 
-<!-- SECOND PAGE: LOGIN -->
+
+<!-- SECOND PAGE: LOGIN PAGE -->
+
 <div id="mainPage">
 
     <header>
+
         <div class="small-logo">N</div>
+
         <div>
             <div class="brand-name">NEXA SOCIAL</div>
-            <div class="brand-intro">SOCIAL SUPPORT PLATFORM</div>
+            <div class="brand-intro">
+                SOCIAL SUPPORT PLATFORM
+            </div>
         </div>
+
     </header>
 
     <main>
+
         <div class="login-card">
 
             <h2>Welcome Back</h2>
-            <p class="subtitle">Login to your NEXA SOCIAL account</p>
+
+            <p class="subtitle">
+                Login to your NEXA SOCIAL account
+            </p>
 
             <form id="loginForm">
 
                 <div class="input-group">
+
                     <label>Phone Number or Email Address</label>
+
                     <input
                         type="text"
                         name="login"
@@ -267,17 +304,19 @@ footer strong {
                         autocomplete="username"
                         required
                     >
+
                 </div>
 
                 <div class="input-group">
+
                     <label>Password</label>
+
                     <input
                         type="password"
-                        name="password"
                         placeholder="Enter password"
-                        autocomplete="current-password"
                         required
                     >
+
                 </div>
 
                 <button type="submit" class="login-btn">
@@ -287,47 +326,219 @@ footer strong {
             </form>
 
             <div class="forgot">
+
                 <a href="#" onclick="showMessage('Password recovery will be connected later.'); return false;">
                     Forgot Password?
                 </a>
+
             </div>
 
             <div class="create">
+
                 Don't have an account?
-                <a href="#" onclick="showMessage('Create Account page will be connected later.'); return false;">
+
+                <a href="#" onclick="openRegister(); return false;">
                     Create Account
                 </a>
+
             </div>
 
         </div>
+
     </main>
 
     <footer>
+
         © Copyright 2026 NEXA SOCIAL. All Rights Reserved.
+
         <br>
+
         Made by <strong>SHANZ TECHNOLOGY</strong>
+
     </footer>
 
 </div>
 
+
+<!-- THIRD PAGE: CREATE ACCOUNT -->
+
+<div id="registerPage">
+
+    <header>
+
+        <div class="small-logo">N</div>
+
+        <div>
+            <div class="brand-name">NEXA SOCIAL</div>
+
+            <div class="brand-intro">
+                SOCIAL SUPPORT PLATFORM
+            </div>
+        </div>
+
+    </header>
+
+    <main>
+
+        <div class="register-card">
+
+            <h2>Create Account</h2>
+
+            <p class="subtitle">
+                Join NEXA SOCIAL today
+            </p>
+
+            <form id="registerForm">
+
+                <div class="input-group">
+
+                    <label>Phone Number or Email Address</label>
+
+                    <input
+                        type="text"
+                        name="contact"
+                        placeholder="Enter phone number or email address"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Referral Code</label>
+
+                    <input
+                        type="text"
+                        name="referral"
+                        placeholder="Enter referral code (Optional)"
+                    >
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Set Password</label>
+
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="Create password"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Confirm Password</label>
+
+                    <input
+                        type="password"
+                        name="confirmPassword"
+                        placeholder="Confirm password"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                </div>
+
+                <button type="submit" class="register-btn">
+                    CREATE ACCOUNT
+                </button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+    <footer>
+
+        © Copyright 2026 NEXA SOCIAL. All Rights Reserved.
+
+        <br>
+
+        Made by <strong>SHANZ TECHNOLOGY</strong>
+
+    </footer>
+
+</div>
+
+
 <script>
+
+/* SHOW SPLASH FOR 2 SECONDS */
+
 window.addEventListener("load", function() {
+
     setTimeout(function() {
+
         document.getElementById("splash").style.display = "none";
+
         document.getElementById("mainPage").style.display = "flex";
+
     }, 2000);
+
 });
+
+
+/* OPEN REGISTRATION PAGE */
+
+function openRegister() {
+
+    document.getElementById("mainPage").style.display = "none";
+
+    document.getElementById("registerPage").style.display = "flex";
+
+}
+
+
+/* LOGIN BUTTON */
 
 document.getElementById("loginForm").addEventListener("submit", function(e) {
+
     e.preventDefault();
+
     alert("Login system will be connected with the backend later.");
+
 });
 
+
+/* REGISTRATION BUTTON AND PASSWORD CHECK */
+
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const password = this.elements["password"].value;
+
+    const confirmPassword = this.elements["confirmPassword"].value;
+
+    if (password !== confirmPassword) {
+
+        alert("Passwords do not match!");
+
+        return;
+
+    }
+
+    alert("Account registration will be connected with the backend later.");
+
+});
+
+
+/* FORGOT PASSWORD MESSAGE */
+
 function showMessage(message) {
+
     alert(message);
+
 }
+
 </script>
 
 </body>
-    </html>
-                
+                    </html>
+                        
