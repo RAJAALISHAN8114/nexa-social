@@ -910,3 +910,566 @@ alert(message);
 </body>
  </html>
  
+
+
+<!-- =========================================
+     NEXA SOCIAL - HOME DASHBOARD
+     Paste this complete section before </body>
+========================================= -->
+
+<style>
+/* HOME DASHBOARD */
+#homeDashboardPage {
+  background:#090817;
+  position:relative;
+}
+
+#homeDashboardPage .home-header {
+  min-height:68px;
+  padding:10px 5%;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  background:#100c20;
+  border-bottom:1px solid #30234b;
+  flex-shrink:0;
+  transition:transform .25s ease;
+  z-index:5;
+}
+
+#homeDashboardPage .home-header.header-hidden {
+  transform:translateY(-110%);
+  margin-bottom:-68px;
+}
+
+#homeDashboardPage .home-logo {
+  width:43px;
+  height:43px;
+  border:1px solid #a78bfa;
+  border-radius:12px;
+  background:#291653;
+  color:#c4b5fd;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:23px;
+  font-weight:bold;
+}
+
+#homeDashboardPage .home-brand {
+  flex:1;
+}
+
+#homeDashboardPage .home-brand-name {
+  font-size:19px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+#homeDashboardPage .home-brand-intro {
+  color:#b9a7e8;
+  font-size:9px;
+  margin-top:4px;
+  letter-spacing:1px;
+}
+
+#homeDashboardPage .menu-button {
+  width:42px;
+  height:42px;
+  border:1px solid #49346d;
+  border-radius:10px;
+  background:#211638;
+  color:white;
+  font-size:25px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+
+#homeDashboardPage .home-scroll {
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:15px 14px 25px;
+  scrollbar-width:thin;
+  scrollbar-color:#6543a5 #100c20;
+}
+
+#homeDashboardPage .home-ad-wide {
+  width:100%;
+  min-height:105px;
+  border:1px dashed #7654a8;
+  border-radius:13px;
+  background:linear-gradient(120deg,#17102c,#21163b);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#a99bc7;
+  font-size:13px;
+  margin-bottom:20px;
+}
+
+#homeDashboardPage .platform-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+
+#homeDashboardPage .platform-card {
+  min-height:112px;
+  border-radius:15px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:9px;
+  border:1px solid #ffffff22;
+  box-shadow:0 5px 15px #0004;
+  color:white;
+  font-size:14px;
+  font-weight:bold;
+  letter-spacing:.3px;
+  cursor:pointer;
+}
+
+#homeDashboardPage .platform-card svg {
+  width:37px;
+  height:37px;
+  display:block;
+}
+
+#homeDashboardPage .youtube {background:#e62117;}
+#homeDashboardPage .tiktok {background:#080808;border-color:#333;}
+#homeDashboardPage .facebook {background:#1877f2;}
+#homeDashboardPage .instagram {
+  background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);
+}
+#homeDashboardPage .x-platform {background:#000;border-color:#444;}
+#homeDashboardPage .twitter {background:#1da1f2;}
+#homeDashboardPage .telegram {background:#229ed9;}
+#homeDashboardPage .threads {background:#171717;border-color:#444;}
+
+#homeDashboardPage .business-suite {
+  width:100%;
+  min-height:105px;
+  margin-top:19px;
+  padding:15px;
+  border:1px solid #9b6bfa;
+  border-radius:15px;
+  background:linear-gradient(110deg,#28134e,#4b2390);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  color:white;
+  cursor:pointer;
+  box-shadow:0 6px 18px #0005;
+}
+
+#homeDashboardPage .business-icon {
+  width:48px;
+  height:48px;
+  border-radius:13px;
+  background:#a78bfa;
+  color:#241044;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:27px;
+  font-weight:bold;
+}
+
+#homeDashboardPage .business-title {
+  font-size:17px;
+  font-weight:bold;
+}
+
+#homeDashboardPage .business-subtitle {
+  color:#d8c8ff;
+  font-size:10px;
+  margin-top:5px;
+}
+
+#homeDashboardPage .home-ad-square {
+  width:100%;
+  max-width:300px;
+  aspect-ratio:1/1;
+  margin:20px auto;
+  border:1px dashed #7654a8;
+  border-radius:13px;
+  background:linear-gradient(145deg,#17102c,#21163b);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#a99bc7;
+  font-size:13px;
+}
+
+#homeDashboardPage .home-footer {
+  text-align:center;
+  padding:13px 5px 18px;
+  border-top:1px solid #30234b;
+  color:#9287aa;
+  font-size:10px;
+  line-height:1.8;
+}
+
+#homeDashboardPage .home-footer strong {
+  color:#c4b5fd;
+}
+
+/* BOTTOM NAVIGATION */
+#homeDashboardPage .bottom-navigation {
+  min-height:64px;
+  padding:6px 5px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  background:#100c20;
+  border-top:1px solid #39285c;
+  flex-shrink:0;
+  z-index:10;
+}
+
+#homeDashboardPage .bottom-nav-button {
+  border:0;
+  background:transparent;
+  color:#a99bc7;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  font-size:10px;
+  cursor:pointer;
+}
+
+#homeDashboardPage .bottom-nav-button .nav-icon {
+  font-size:21px;
+  line-height:23px;
+}
+
+#homeDashboardPage .bottom-nav-button.active {
+  color:#c4a7ff;
+  font-weight:bold;
+}
+
+@media(max-width:360px) {
+  #homeDashboardPage .home-scroll {
+    padding-left:10px;
+    padding-right:10px;
+  }
+
+  #homeDashboardPage .platform-grid {
+    gap:9px;
+  }
+
+  #homeDashboardPage .platform-card {
+    min-height:100px;
+  }
+
+  #homeDashboardPage .home-brand-name {
+    font-size:17px;
+  }
+}
+</style>
+
+<!-- HOME DASHBOARD PAGE -->
+<div id="homeDashboardPage" class="page">
+
+  <!-- HEADER -->
+  <header class="home-header" id="homeHeader">
+    <div class="home-logo">N</div>
+
+    <div class="home-brand">
+      <div class="home-brand-name">NEXA SOCIAL</div>
+      <div class="home-brand-intro">SOCIAL SUPPORT PLATFORM</div>
+    </div>
+
+    <button class="menu-button" type="button"
+      onclick="openHomeMenu()" aria-label="Open menu">
+      &#9776;
+    </button>
+  </header>
+
+  <!-- ONLY HOME CONTENT SCROLLS -->
+  <div class="home-scroll" id="homeScrollArea">
+
+    <!-- TOP ADVERTISEMENT -->
+    <div class="home-ad-wide">
+      Advertisement Space
+    </div>
+
+    <!-- SOCIAL PLATFORMS -->
+    <div class="platform-grid">
+
+      <!-- YOUTUBE -->
+      <button class="platform-card youtube" type="button"
+        onclick="openPlatform('YouTube')">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="3" y="9" width="42" height="30" rx="9" fill="white"/>
+          <path d="M20 16 L33 24 L20 32 Z" fill="#e62117"/>
+        </svg>
+        <span>YouTube</span>
+      </button>
+
+      <!-- TIKTOK -->
+      <button class="platform-card tiktok" type="button"
+        onclick="openPlatform('TikTok')">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M28 5v25.5a8 8 0 1 1-7-7.9v7a1.5 1.5 0 1 0 1 1.4V5h6zm0 0c1 7 5 10 11 10v7c-4 0-8-1.5-11-4.5V5z"
+            fill="#25f4ee"/>
+          <path d="M31 5v25.5a8 8 0 1 1-7-7.9v7a1.5 1.5 0 1 0 1 1.4V5h6zm0 0c1 7 5 10 11 10v7c-4 0-8-1.5-11-4.5V5z"
+            fill="#fe2c55" opacity=".8"/>
+          <path d="M29 5v25.5a8 8 0 1 1-7-7.9v7a1.5 1.5 0 1 0 1 1.4V5h6zm0 0c1 7 5 10 11 10v7c-4 0-8-1.5-11-4.5V5z"
+            fill="white"/>
+        </svg>
+        <span>TikTok</span>
+      </button>
+
+      <!-- FACEBOOK -->
+      <button class="platform-card facebook" type="button"
+        onclick="openPlatform('Facebook')">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="white"
+            d="M28 44V26h6l1-7h-7v-4c0-2 1-3 3-3h4V6c-2 0-4-.5-6-.5-6 0-9 3.5-9 9.5v4h-6v7h6v18z"/>
+        </svg>
+        <span>Facebook</span>
+      </button>
+
+      <!-- INSTAGRAM -->
+      <button class="platform-card instagram" type="button"
+        onclick="openPlatform('Instagram')">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="6" y="6" width="36" height="36" rx="11"
+            fill="none" stroke="white" stroke-width="4"/>
+          <circle cx="24" cy="24" r="8" fill="none"
+            stroke="white" stroke-width="4"/>
+          <circle cx="35" cy="13" r="2.5" fill="white"/>
+        </svg>
+        <span>Instagram</span>
+      </button>
+
+      <!-- X -->
+      <button class="platform-card x-platform" type="button"
+        onclick="openPlatform('X')">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="white"
+            d="M8 7h9l23 34h-9L8 7zm0 34L22 24l4 6L17 41H8zm16-20L34 7h7L28 24l-4-3z"/>
+        </svg>
+        <span>X</span>
+      </button>
+
+      <!-- TWITTER -->
+      <button class="platform-card twitter" type="button"
+        onclick="openPlatform('Twitter')">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="white"
+            d="M43 12a16 16 0 0 1-5 1.4 8 8 0 0 0 3.6-4.5 16 16 0 0 1-5.2 2 8 8 0 0 0-13.8 5.5c0 .6.1 1.2.2 1.8A22.8 22.8 0 0 1 6 9.8a8 8 0 0 0 2.5 10.7 8 8 0 0 1-3.6-1v.1a8 8 0 0 0 6.4 7.8 8 8 0 0 1-3.6.1 8 8 0 0 0 7.5 5.6A16.2 16.2 0 0 1 3 36.5a22.8 22.8 0 0 0 12.3 3.6c14.8 0 22.9-12.3 22.9-22.9v-1A16 16 0 0 0 43 12z"/>
+        </svg>
+        <span>Twitter</span>
+      </button>
+
+      <!-- TELEGRAM -->
+      <button class="platform-card telegram" type="button"
+        onclick="openPlatform('Telegram')">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="21" fill="white"/>
+          <path fill="#229ed9"
+            d="M10 23l25-10c1.5-.6 2.8.4 2.3 2L33 36c-.3 1.3-1.3 1.6-2.4.9l-7-5.2-3.5 3.4c-.6.6-1.1.6-1.2-.3l.2-7.1 13.2-11.9c.6-.5-.1-.8-.8-.3L15 25l-4.5-1.4c-1-.3-1-1 .5-1.6z"/>
+        </svg>
+        <span>Telegram</span>
+      </button>
+
+      <!-- THREADS -->
+      <button class="platform-card threads" type="button"
+        onclick="openPlatform('Threads')">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 5c-11 0-18 7-18 19 0 12 7 19 18 19 10 0 17-6 17-16 0-8-4-13-11-14-1-5-5-8-11-8"
+            fill="none" stroke="white" stroke-width="3.5"
+            stroke-linecap="round"/>
+          <path d="M16 24c2-5 12-7 17-2 4 5 0 13-6 13-5 0-7-5-4-8 3-3 10-2 14 2"
+            fill="none" stroke="white" stroke-width="3.5"
+            stroke-linecap="round"/>
+        </svg>
+        <span>Threads</span>
+      </button>
+
+    </div>
+
+    <!-- BUSINESS SUITE -->
+    <button class="business-suite" type="button"
+      onclick="openPlatform('Business Suite')">
+
+      <div class="business-icon">✣</div>
+
+      <div style="text-align:left;">
+        <div class="business-title">Business Suite</div>
+        <div class="business-subtitle">
+          NEXA SOCIAL Business Services
+        </div>
+      </div>
+
+    </button>
+
+    <!-- SQUARE ADVERTISEMENT -->
+    <div class="home-ad-square">
+      Advertisement Space
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="home-footer">
+      © Copyright 2026 NEXA SOCIAL. All Rights Reserved.
+      <br>Made by <strong>SHANZ TECHNOLOGY</strong>
+    </footer>
+
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-navigation">
+
+    <button class="bottom-nav-button active" type="button"
+      onclick="showHomeTab('Home')">
+      <span class="nav-icon">⌂</span>
+      <span>Home</span>
+    </button>
+
+    <button class="bottom-nav-button" type="button"
+      onclick="showHomeTab('Messages')">
+      <span class="nav-icon">▤</span>
+      <span>Messages</span>
+    </button>
+
+    <button class="bottom-nav-button" type="button"
+      onclick="showHomeTab('Notifications')">
+      <span class="nav-icon">♧</span>
+      <span>Notifications</span>
+    </button>
+
+    <button class="bottom-nav-button" type="button"
+      onclick="showHomeTab('Profile')">
+      <span class="nav-icon">●</span>
+      <span>Profile</span>
+    </button>
+
+  </nav>
+
+</div>
+
+<script>
+/* HOME DASHBOARD ACTIONS */
+
+function openHomeMenu() {
+  alert("Home menu will be designed in the next step.");
+}
+
+function openPlatform(platformName) {
+  alert(platformName + " section will be designed in the next step.");
+}
+
+function showHomeTab(tabName) {
+  if(tabName === "Home") {
+    document.querySelectorAll(
+      "#homeDashboardPage .bottom-nav-button"
+    ).forEach(button => button.classList.remove("active"));
+
+    document.querySelector(
+      '#homeDashboardPage .bottom-nav-button'
+    ).classList.add("active");
+
+    return;
+  }
+
+  alert(tabName + " page will be designed in the next step.");
+}
+
+/* HIDE HEADER ON SCROLL DOWN, SHOW ON SCROLL UP */
+
+(function() {
+  const scrollArea = document.getElementById("homeScrollArea");
+  const header = document.getElementById("homeHeader");
+
+  if(!scrollArea || !header) return;
+
+  let lastScrollTop = 0;
+
+  scrollArea.addEventListener("scroll", function() {
+    const currentScroll = scrollArea.scrollTop;
+
+    if(currentScroll > lastScrollTop && currentScroll > 60) {
+      header.classList.add("header-hidden");
+    } else if(currentScroll < lastScrollTop) {
+      header.classList.remove("header-hidden");
+    }
+
+    if(currentScroll <= 5) {
+      header.classList.remove("header-hidden");
+    }
+
+    lastScrollTop = currentScroll;
+  });
+})();
+
+/* AFTER PROFILE COMPLETION, OPEN HOME */
+
+function completeProfile() {
+  const name = document.getElementById("fullName").value.trim();
+  const gender = document.getElementById("gender").value;
+  const username = document.getElementById("username").value.trim();
+
+  if(!name || !gender || !username) {
+    alert("Please complete all required fields.");
+    return;
+  }
+
+  if(!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
+    alert("Username must be 3-20 characters. Use letters, numbers or underscore.");
+    return;
+  }
+
+  const profile = {
+    fullName:name,
+    gender:gender,
+    username:username,
+    userId:userId,
+    profileCompleted:true,
+    profileImage:document.getElementById("preview").src
+  };
+
+  try {
+    localStorage.setItem("nexaProfile",JSON.stringify(profile));
+
+    document.getElementById("profileMessage").textContent =
+      "Profile saved successfully!";
+
+    alert("Your NEXA SOCIAL profile has been saved.");
+
+    showPage("homeDashboardPage");
+
+  } catch(error) {
+    alert("Storage is full. Please use a smaller profile picture.");
+  }
+}
+
+/* RETURNING USER: OPEN HOME AFTER SPLASH */
+
+window.addEventListener("load",function() {
+  setTimeout(function() {
+    const savedProfile = localStorage.getItem("nexaProfile");
+
+    if(savedProfile) {
+      try {
+        const profile = JSON.parse(savedProfile);
+
+        if(profile.profileCompleted) {
+          showPage("homeDashboardPage");
+        }
+      } catch(error) {
+        console.log("Profile data could not be read.");
+      }
+    }
+  },1900);
+});
+  </script>
+        
