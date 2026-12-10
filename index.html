@@ -2255,4 +2255,128 @@ window.addEventListener("load", function() {
 })();
 </script>
 
+<style>
+/* NEXA MESSENGER - FINAL MOBILE LAYOUT FIX */
+
+#nexaMessengerPage.page,
+#nexaMessengerPage.page.active {
+  width:100% !important;
+  max-width:100% !important;
+  overflow-x:hidden !important;
+}
+
+#nexaMessengerPage .msg-content {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  width:100% !important;
+  max-width:850px !important;
+  min-width:0 !important;
+  margin:0 auto !important;
+}
+
+#nexaMessengerPage .msg-title-row {
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  flex-wrap:wrap !important;
+  width:100% !important;
+}
+
+#nexaMessengerPage .msg-title {
+  font-size:27px !important;
+  white-space:nowrap !important;
+}
+
+#nexaMessengerPage .msg-search {
+  display:block !important;
+  width:100% !important;
+  max-width:100% !important;
+  min-width:0 !important;
+  margin:0 0 15px !important;
+}
+
+#nexaMessengerPage .msg-tabs {
+  display:flex !important;
+  flex-direction:row !important;
+  flex-wrap:nowrap !important;
+  align-items:stretch !important;
+  width:100% !important;
+  max-width:100% !important;
+  min-width:0 !important;
+  gap:8px !important;
+  overflow-x:auto !important;
+  overflow-y:hidden !important;
+  padding-bottom:8px !important;
+  margin-bottom:15px !important;
+  -webkit-overflow-scrolling:touch;
+}
+
+#nexaMessengerPage .msg-tab {
+  display:block !important;
+  flex:1 0 auto !important;
+  min-width:90px !important;
+  width:auto !important;
+  white-space:nowrap !important;
+  overflow-wrap:normal !important;
+  padding:12px 10px !important;
+  font-size:12px !important;
+}
+
+#nexaMessengerPage .msg-panel {
+  display:block !important;
+  width:100% !important;
+  max-width:100% !important;
+  min-width:0 !important;
+  flex:none !important;
+}
+
+#nexaMessengerPage #nexaMsgList {
+  display:block !important;
+  width:100% !important;
+  min-width:0 !important;
+}
+
+#nexaMessengerPage .msg-person {
+  display:flex !important;
+  width:100% !important;
+  min-width:0 !important;
+}
+
+#nexaMessengerPage .msg-person-info {
+  flex:1 1 auto !important;
+  min-width:0 !important;
+}
+
+#nexaMessengerPage .msg-request-actions {
+  display:flex !important;
+  flex-wrap:wrap !important;
+}
+
+#nexaMessengerPage .msg-footer {
+  display:block !important;
+  width:100% !important;
+  text-align:center !important;
+}
+
+@media(max-width:480px) {
+  #nexaMessengerPage .msg-content {
+    padding:20px 12px !important;
+  }
+
+  #nexaMessengerPage .msg-title {
+    font-size:24px !important;
+  }
+
+  #nexaMessengerPage .msg-primary {
+    padding:12px 13px !important;
+  }
+
+  #nexaMessengerPage .msg-tab {
+    min-width:100px !important;
+  }
+}
+
+</style>
 <!-- END NEXA SOCIAL MESSENGER -->
