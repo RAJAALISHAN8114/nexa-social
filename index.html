@@ -842,3 +842,20 @@ footer strong{color:#c4b5fd}
   <button class="home-menu-item" onclick="openPlatform('My Profile')">
    <span class="menu-emoji">👤</span>
    <span><span class="menu-item-name">My Pro
+
+    
+window.addEventListener("load", function () {
+  setTimeout(function () {
+    const splash = document.getElementById("splashScreen");
+    const nextPage = document.getElementById("previewPage");
+
+    if (splash) {
+      splash.style.display = "none";
+    }
+
+    if (nextPage) {
+      nextPage.style.display = "block";
+    }
+  }, 2000);
+});
+    
