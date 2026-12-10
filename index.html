@@ -20,12 +20,22 @@ body {
     min-height: 100vh;
 }
 
-/* SPLASH SCREEN */
+.page {
+    display: none;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+.page.active {
+    display: flex;
+}
+
+/* SPLASH */
 
 #splash {
     position: fixed;
     inset: 0;
-    z-index: 10;
+    z-index: 20;
     background: linear-gradient(145deg, #211044, #080817);
     display: flex;
     flex-direction: column;
@@ -61,18 +71,6 @@ body {
     color: #c4b5fd;
     font-size: 14px;
     letter-spacing: 1px;
-}
-
-/* PAGE VISIBILITY */
-
-.page {
-    display: none;
-    min-height: 100vh;
-    flex-direction: column;
-}
-
-.page.active {
-    display: flex;
 }
 
 /* HEADER */
@@ -114,7 +112,7 @@ header {
     letter-spacing: 1px;
 }
 
-/* MAIN AREA */
+/* MAIN */
 
 main {
     flex: 1;
@@ -123,8 +121,6 @@ main {
     align-items: center;
     padding: 35px 16px;
 }
-
-/* CARDS */
 
 .form-card {
     width: 100%;
@@ -305,7 +301,6 @@ footer strong {
         <div class="form-card">
 
             <h2>Welcome Back</h2>
-
             <p class="subtitle">
                 Login to your NEXA SOCIAL account
             </p>
@@ -314,22 +309,15 @@ footer strong {
 
                 <div class="input-group">
                     <label>Phone Number or Email Address</label>
-                    <input
-                        type="text"
-                        name="login"
-                        placeholder="Enter phone number or email address"
-                        autocomplete="username"
-                        required
-                    >
+                    <input type="text" name="login"
+                    placeholder="Enter phone number or email address"
+                    autocomplete="username" required>
                 </div>
 
                 <div class="input-group">
                     <label>Password</label>
-                    <input
-                        type="password"
-                        placeholder="Enter password"
-                        required
-                    >
+                    <input type="password"
+                    placeholder="Enter password" required>
                 </div>
 
                 <button type="submit" class="action-btn">
@@ -379,53 +367,35 @@ footer strong {
         <div class="form-card">
 
             <h2>Create Account</h2>
-
-            <p class="subtitle">
-                Join NEXA SOCIAL today
-            </p>
+            <p class="subtitle">Join NEXA SOCIAL today</p>
 
             <form id="registerForm">
 
                 <div class="input-group">
                     <label>Phone Number or Email Address</label>
-                    <input
-                        type="text"
-                        name="contact"
-                        placeholder="Enter phone number or email address"
-                        autocomplete="username"
-                        required
-                    >
+                    <input type="text" name="contact"
+                    placeholder="Enter phone number or email address"
+                    autocomplete="username" required>
                 </div>
 
                 <div class="input-group">
                     <label>Referral Code</label>
-                    <input
-                        type="text"
-                        name="referral"
-                        placeholder="Enter referral code (Optional)"
-                    >
+                    <input type="text" name="referral"
+                    placeholder="Enter referral code (Optional)">
                 </div>
 
                 <div class="input-group">
                     <label>Set Password</label>
-                    <input
-                        type="password"
-                        name="password"
-                        placeholder="Create password"
-                        autocomplete="new-password"
-                        required
-                    >
+                    <input type="password" name="password"
+                    placeholder="Create password"
+                    autocomplete="new-password" required>
                 </div>
 
                 <div class="input-group">
                     <label>Confirm Password</label>
-                    <input
-                        type="password"
-                        name="confirmPassword"
-                        placeholder="Confirm password"
-                        autocomplete="new-password"
-                        required
-                    >
+                    <input type="password" name="confirmPassword"
+                    placeholder="Confirm password"
+                    autocomplete="new-password" required>
                 </div>
 
                 <button type="submit" class="action-btn">
@@ -435,7 +405,7 @@ footer strong {
             </form>
 
             <a href="#" class="back-link"
-               onclick="showPage('loginPage'); return false;">
+            onclick="showPage('loginPage'); return false;">
                 Back to Login
             </a>
 
@@ -451,7 +421,7 @@ footer strong {
 </div>
 
 
-<!-- VERIFICATION PAGE -->
+<!-- ONLY ONE VERIFICATION PAGE -->
 
 <div id="verificationPage" class="page">
 
@@ -467,7 +437,6 @@ footer strong {
         <div class="form-card">
 
             <h2>Verify Your Account</h2>
-
             <p class="subtitle">
                 One more step to join NEXA SOCIAL
             </p>
@@ -482,15 +451,13 @@ footer strong {
 
                 <div class="input-group">
                     <label>Verification Code</label>
-                    <input
-                        type="text"
-                        name="verificationCode"
-                        placeholder="Enter 6-digit code"
-                        inputmode="numeric"
-                        maxlength="6"
-                        pattern="[0-9]{6}"
-                        required
-                    >
+                    <input type="text"
+                    name="verificationCode"
+                    placeholder="Enter 6-digit code"
+                    inputmode="numeric"
+                    maxlength="6"
+                    pattern="[0-9]{6}"
+                    required>
                 </div>
 
                 <button type="submit" class="action-btn">
@@ -520,7 +487,7 @@ footer strong {
 
 <script>
 
-/* PAGE SWITCHING */
+/* SHOW ONLY ONE PAGE */
 
 function showPage(pageId) {
 
@@ -534,7 +501,7 @@ function showPage(pageId) {
 }
 
 
-/* SPLASH: 2 SECONDS */
+/* SPLASH FOR 2 SECONDS */
 
 window.addEventListener("load", function() {
 
@@ -582,7 +549,7 @@ document.getElementById("registerForm").addEventListener("submit", function(e) {
 });
 
 
-/* VERIFICATION */
+/* VERIFY ACCOUNT */
 
 document.getElementById("verificationForm").addEventListener("submit", function(e) {
 
@@ -602,7 +569,7 @@ function resendCode() {
 }
 
 
-/* FORGOT PASSWORD MESSAGE */
+/* FORGOT PASSWORD */
 
 function showMessage(message) {
 
@@ -614,4 +581,4 @@ function showMessage(message) {
 
 </body>
     </html>
-                        
+        
