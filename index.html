@@ -582,3 +582,391 @@ function showMessage(message) {
 </body>
     </html>
         
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXA SOCIAL - Profile Setup</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #090817;
+  color: white;
+  min-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  text-align: center;
+  padding: 12px 10px;
+  flex-shrink: 0;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  margin: auto;
+  border-radius: 13px;
+  background: linear-gradient(135deg,#7c3aed,#c084fc);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+header h2 {
+  margin-top: 5px;
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+header p {
+  font-size: 10px;
+  color: #c084fc;
+  letter-spacing: 2px;
+  margin-top: 3px;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 5px 15px;
+  min-height: 0;
+}
+
+.profile-card {
+  width: 100%;
+  max-width: 410px;
+  padding: 17px;
+  background: #17132c;
+  border: 1px solid #7045c5;
+  border-radius: 17px;
+}
+
+.profile-card h3 {
+  color: #c084fc;
+  text-align: center;
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  color: #aaa;
+  font-size: 11px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.photo-area {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.photo-area img {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #a855f7;
+  display: block;
+  margin: auto auto 5px;
+}
+
+.photo-area label {
+  color: #c084fc;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.photo-area input {
+  display: none;
+}
+
+.field {
+  margin-bottom: 9px;
+}
+
+.field label {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 5px;
+  color: #eee;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  background: #0d0a1b;
+  color: white;
+  border: 1px solid #6543a5;
+  outline: none;
+  font-size: 13px;
+}
+
+.field select option {
+  background: #17132c;
+}
+
+.username-buttons {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 9px;
+}
+
+.username-buttons button {
+  flex: 1;
+  padding: 9px 4px;
+  border: 1px solid #7045c5;
+  border-radius: 7px;
+  background: #251944;
+  color: white;
+  font-size: 11px;
+}
+
+.username-buttons button.active {
+  background: #7c3aed;
+}
+
+.user-id {
+  background: #21183a !important;
+  color: #c084fc !important;
+}
+
+.complete-btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 5px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(90deg,#7c3aed,#c084fc);
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+#message {
+  font-size: 11px;
+  text-align: center;
+  margin-top: 8px;
+  color: #c084fc;
+}
+
+footer {
+  text-align: center;
+  padding: 9px;
+  font-size: 10px;
+  color: #999;
+  border-top: 1px solid #30234b;
+  flex-shrink: 0;
+}
+
+@media (max-height: 650px) {
+  header { padding: 5px; }
+  .logo { width: 36px; height: 36px; font-size: 23px; }
+  header h2 { font-size: 17px; }
+  .profile-card { padding: 10px; }
+  .photo-area img { width: 48px; height: 48px; }
+  .field { margin-bottom: 6px; }
+  .field input, .field select { padding: 8px; }
+  footer { padding: 5px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">N</div>
+  <h2>NEXA SOCIAL</h2>
+  <p>SOCIAL SUPPORT PLATFORM</p>
+</header>
+
+<main>
+  <div class="profile-card">
+
+    <h3>Complete Your Profile</h3>
+    <p class="subtitle">Create your NEXA SOCIAL identity</p>
+
+    <div class="photo-area">
+      <img id="preview"
+      src="https://placehold.co/100x100/2D1B6B/FFFFFF?text=NEXA"
+      alt="Profile Picture">
+
+      <label for="photo">Upload Profile Picture (Optional)</label>
+      <input type="file" id="photo" accept="image/*">
+    </div>
+
+    <div class="field">
+      <label>Full Name</label>
+      <input type="text" id="fullName"
+      placeholder="Enter your full name">
+    </div>
+
+    <div class="field">
+      <label>Gender</label>
+      <select id="gender">
+        <option value="">Select Gender</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+        <option>Prefer not to say</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Choose Username Method</label>
+
+      <div class="username-buttons">
+        <button type="button" id="autoBtn"
+        class="active" onclick="setMode('auto')">
+          Automatic
+        </button>
+
+        <button type="button" id="customBtn"
+        onclick="setMode('custom')">
+          Custom Username
+        </button>
+      </div>
+
+      <input type="text" id="username"
+      placeholder="Automatic username" readonly>
+    </div>
+
+    <div class="field">
+      <label>NEXA User ID</label>
+      <input type="text" id="userId" class="user-id" readonly>
+    </div>
+
+    <button class="complete-btn"
+    onclick="completeProfile()">
+      COMPLETE PROFILE
+    </button>
+
+    <p id="message"></p>
+
+  </div>
+</main>
+
+<footer>
+  Made by SHANZ TECHNOLOGY.
+</footer>
+
+<script>
+let mode = "auto";
+
+const userId =
+localStorage.getItem("nexaUserId") ||
+("NEXA" + Date.now() + Math.floor(Math.random()*1000));
+
+localStorage.setItem("nexaUserId",userId);
+document.getElementById("userId").value = userId;
+
+function generateUsername() {
+  let name = document.getElementById("fullName")
+  .value.trim().replace(/[^a-zA-Z0-9]/g,"");
+
+  if (!name) name = "NexaUser";
+
+  document.getElementById("username").value =
+  name + Math.floor(1000 + Math.random()*9000);
+}
+
+function setMode(selected) {
+  mode = selected;
+
+  document.getElementById("autoBtn")
+  .classList.toggle("active",selected==="auto");
+
+  document.getElementById("customBtn")
+  .classList.toggle("active",selected==="custom");
+
+  const username = document.getElementById("username");
+
+  if (selected === "auto") {
+    username.readOnly = true;
+    generateUsername();
+  } else {
+    username.readOnly = false;
+    username.value = "";
+    username.placeholder = "Choose your username";
+  }
+}
+
+document.getElementById("fullName")
+.addEventListener("input",function() {
+  if (mode === "auto") generateUsername();
+});
+
+document.getElementById("photo")
+.addEventListener("change",function() {
+  const file = this.files[0];
+
+  if (file && file.type.startsWith("image/")) {
+    if (file.size > 2*1024*1024) {
+      alert("Image must be smaller than 2 MB.");
+      this.value = "";
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+      document.getElementById("preview").src = e.target.result;
+    };
+
+    reader.readAsDataURL(file);
+  }
+});
+
+function completeProfile() {
+  const name = document.getElementById("fullName").value.trim();
+  const gender = document.getElementById("gender").value;
+  const username = document.getElementById("username").value.trim();
+
+  if (!name || !gender || !username) {
+    alert("Please complete all required fields.");
+    return;
+  }
+
+  if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
+    alert("Username must be 3-20 characters.");
+    return;
+  }
+
+  const profile = {
+    fullName: name,
+    gender: gender,
+    username: username,
+    userId: userId,
+    profileCompleted: true,
+    profileImage: document.getElementById("preview").src
+  };
+
+  localStorage.setItem("nexaProfile",JSON.stringify(profile));
+
+  document.getElementById("message").textContent =
+  "Profile saved successfully!";
+  
+  alert("Profile completed successfully!");
+}
+</script>
+
+</body>
+</html>
