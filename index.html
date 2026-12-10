@@ -1059,7 +1059,7 @@ footer strong{color:#c4b5fd}
     </button>
 
     <button class="bottom-nav-button"
-      onclick="openPlatform('Message')">
+      onclick="nexaShowMessenger()">
       <svg viewBox="0 0 24 24">
         <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>
       </svg>
@@ -1248,377 +1248,77 @@ window.addEventListener("load", function() {
 </body>
      </html>
  
-
-
 <!-- ==========================================
-     NEXA SOCIAL - COMPLETE MESSENGER PAGE
-     Paste before </body>
+ NEXA SOCIAL - MESSENGER PAGE
+ Complete demo version
+ Paste before </body>
 ========================================== -->
 
 <style>
-#nexaMessengerPage {
-  display: none;
-  min-height: 100vh;
-  background: #090817;
-  color: #fff;
-  font-family: Arial, sans-serif;
-  padding-bottom: 82px;
-}
-#nexaMessengerPage * { box-sizing: border-box; }
-#nexaMessengerPage .msg-header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: #100d25;
-  border-bottom: 1px solid #292044;
-  padding: 13px 15px;
-}
-#nexaMessengerPage .msg-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-#nexaMessengerPage .msg-logo {
-  width: 39px;
-  height: 39px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  font-size: 23px;
-  font-weight: 900;
-  color: white;
-  background: linear-gradient(135deg,#a855f7,#6d28d9);
-}
-#nexaMessengerPage .msg-brand-name {
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: .5px;
-}
-#nexaMessengerPage .msg-brand-sub {
-  color: #b8a9d9;
-  font-size: 9px;
-  letter-spacing: 1.2px;
-  margin-top: 3px;
-}
-#nexaMessengerPage .msg-header-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-#nexaMessengerPage .msg-header-actions {
-  display: flex;
-  gap: 9px;
-}
-#nexaMessengerPage button {
-  cursor: pointer;
-  font-family: inherit;
-}
-#nexaMessengerPage .msg-icon-btn {
-  width: 37px;
-  height: 37px;
-  border-radius: 50%;
-  border: 1px solid #393052;
-  background: #211a37;
-  color: white;
-  font-size: 17px;
-}
-#nexaMessengerPage .msg-content {
-  max-width: 850px;
-  margin: auto;
-  padding: 17px 14px;
-}
-#nexaMessengerPage .msg-title-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 15px;
-}
-#nexaMessengerPage .msg-title {
-  font-size: 25px;
-  font-weight: 800;
-}
-#nexaMessengerPage .msg-search {
-  width: 100%;
-  background: #171329;
-  border: 1px solid #34294e;
-  color: white;
-  padding: 13px 15px;
-  border-radius: 13px;
-  outline: none;
-  margin-bottom: 15px;
-  font-size: 14px;
-}
-#nexaMessengerPage .msg-tabs {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  margin-bottom: 15px;
-  padding-bottom: 4px;
-}
-#nexaMessengerPage .msg-tab {
-  white-space: nowrap;
-  border: 1px solid #393052;
-  background: #171329;
-  color: #c9bddf;
-  border-radius: 20px;
-  padding: 9px 15px;
-  font-size: 12px;
-}
-#nexaMessengerPage .msg-tab.active {
-  background: linear-gradient(120deg,#9333ea,#6d28d9);
-  color: white;
-  border-color: transparent;
-}
-#nexaMessengerPage .msg-panel {
-  background: #131025;
-  border: 1px solid #2e2544;
-  border-radius: 16px;
-  overflow: hidden;
-}
-#nexaMessengerPage .msg-panel-heading {
-  padding: 14px;
-  font-weight: 700;
-  border-bottom: 1px solid #302643;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-#nexaMessengerPage .msg-person {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 13px;
-  border-bottom: 1px solid #29213b;
-  cursor: pointer;
-}
-#nexaMessengerPage .msg-person:last-child { border-bottom: 0; }
-#nexaMessengerPage .msg-person:hover { background: #211a37; }
-#nexaMessengerPage .msg-avatar {
-  width: 46px;
-  height: 46px;
-  min-width: 46px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 17px;
-  font-weight: 800;
-  background: linear-gradient(135deg,#9333ea,#4c1d95);
-  position: relative;
-}
-#nexaMessengerPage .msg-online {
-  width: 11px;
-  height: 11px;
-  background: #22c55e;
-  border: 2px solid #131025;
-  border-radius: 50%;
-  position: absolute;
-  right: 0;
-  bottom: 1px;
-}
-#nexaMessengerPage .msg-person-info {
-  min-width: 0;
-  flex: 1;
-}
-#nexaMessengerPage .msg-person-name {
-  font-size: 14px;
-  font-weight: 700;
-  margin-bottom: 5px;
-}
-#nexaMessengerPage .msg-last {
-  color: #a99fbd;
-  font-size: 12px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-#nexaMessengerPage .msg-time {
-  font-size: 10px;
-  color: #9b8db5;
-  white-space: nowrap;
-}
-#nexaMessengerPage .msg-count {
-  background: #9333ea;
-  color: white;
-  min-width: 19px;
-  height: 19px;
-  border-radius: 20px;
-  display: inline-grid;
-  place-items: center;
-  font-size: 10px;
-  margin-top: 5px;
-}
-#nexaMessengerPage .msg-empty {
-  text-align: center;
-  padding: 35px 15px;
-  color: #a99fbd;
-  font-size: 13px;
-}
-#nexaMessengerPage .msg-primary {
-  border: 0;
-  border-radius: 10px;
-  padding: 10px 15px;
-  color: white;
-  background: linear-gradient(120deg,#9333ea,#6d28d9);
-  font-weight: 700;
-  font-size: 12px;
-}
-#nexaMessengerPage .msg-secondary {
-  border: 1px solid #4b3a68;
-  border-radius: 10px;
-  padding: 9px 12px;
-  color: white;
-  background: #211a37;
-  font-size: 12px;
-}
-#nexaMessengerPage .msg-request-actions {
-  display: flex;
-  gap: 6px;
-  margin-top: 8px;
-}
-#nexaMessengerPage .msg-chat-screen {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: #090817;
-  flex-direction: column;
-}
-#nexaMessengerPage .msg-chat-top {
-  padding: 12px;
-  background: #151027;
-  border-bottom: 1px solid #302643;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-#nexaMessengerPage .msg-chat-top-info { flex: 1; }
-#nexaMessengerPage .msg-chat-top-name { font-size: 14px; font-weight: 700; }
-#nexaMessengerPage .msg-chat-top-status { color: #a99fbd; font-size: 11px; margin-top: 4px; }
-#nexaMessengerPage .msg-chat-actions { display: flex; gap: 6px; }
-#nexaMessengerPage .msg-chat-actions button {
-  background: #251d3b;
-  border: 1px solid #403253;
-  color: white;
-  border-radius: 50%;
-  width: 34px;
-  height: 34px;
-}
-#nexaMessengerPage .msg-chat-body {
-  flex: 1;
-  overflow-y: auto;
-  padding: 15px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-#nexaMessengerPage .msg-bubble {
-  max-width: 78%;
-  padding: 11px 13px;
-  border-radius: 16px;
-  font-size: 13px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-#nexaMessengerPage .msg-bubble.received {
-  background: #211a37;
-  border: 1px solid #382b50;
-  align-self: flex-start;
-  border-bottom-left-radius: 4px;
-}
-#nexaMessengerPage .msg-bubble.sent {
-  background: linear-gradient(130deg,#9333ea,#6d28d9);
-  align-self: flex-end;
-  border-bottom-right-radius: 4px;
-}
-#nexaMessengerPage .msg-bubble small {
-  display: block;
-  text-align: right;
-  opacity: .7;
-  font-size: 9px;
-  margin-top: 5px;
-}
-#nexaMessengerPage .msg-chat-compose {
-  padding: 10px;
-  background: #151027;
-  border-top: 1px solid #302643;
-  display: flex;
-  gap: 7px;
-  align-items: center;
-}
-#nexaMessengerPage .msg-chat-compose input {
-  flex: 1;
-  min-width: 0;
-  background: #211a37;
-  border: 1px solid #443456;
-  border-radius: 22px;
-  padding: 12px 15px;
-  color: white;
-  outline: none;
-}
-#nexaMessengerPage .msg-send {
-  width: 42px;
-  height: 42px;
-  border: 0;
-  border-radius: 50%;
-  color: white;
-  background: linear-gradient(135deg,#9333ea,#6d28d9);
-  font-size: 18px;
-}
-#nexaMessengerPage .msg-compose-extra {
-  background: transparent;
-  border: 0;
-  color: #c4a5fd;
-  font-size: 20px;
-  padding: 5px;
-}
-#nexaMessengerPage .msg-footer {
-  text-align: center;
-  color: #8e829f;
-  padding: 20px 10px;
-  font-size: 10px;
-  line-height: 1.8;
-}
-#nexaMessengerPage .msg-footer strong { color: #b58aff; }
-#nexaMessengerPage .msg-modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 120;
-  background: #000b;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-}
-#nexaMessengerPage .msg-modal-card {
-  background: #171329;
-  border: 1px solid #493565;
-  border-radius: 17px;
-  padding: 20px;
-  width: 100%;
-  max-width: 380px;
-}
-#nexaMessengerPage .msg-modal-card h3 { margin: 0 0 14px; }
-#nexaMessengerPage .msg-modal-card input {
-  width: 100%;
-  padding: 12px;
-  background: #090817;
-  color: white;
-  border: 1px solid #493565;
-  border-radius: 10px;
-  margin-bottom: 12px;
-}
-#nexaMessengerPage .msg-modal-buttons {
-  display: flex;
-  gap: 8px;
-  justify-content: flex-end;
-}
-@media(min-width:650px) {
-  #nexaMessengerPage .msg-content { padding: 24px; }
-  #nexaMessengerPage .msg-chat-screen { left: auto; width: min(100%,650px); border-left: 1px solid #493565; }
-}
+#nexaMessengerPage.page{display:none;background:#090817;color:#fff;min-height:100vh;padding-bottom:25px;font-family:Arial,sans-serif}
+#nexaMessengerPage.page.active{display:block}
+#nexaMessengerPage *{box-sizing:border-box}
+#nexaMessengerPage button{cursor:pointer;font-family:inherit}
+#nexaMessengerPage .msg-header{position:sticky;top:0;z-index:20;background:#100d25;border-bottom:1px solid #292044;padding:13px 15px}
+#nexaMessengerPage .msg-header-row,#nexaMessengerPage .msg-brand{display:flex;align-items:center}
+#nexaMessengerPage .msg-header-row{justify-content:space-between}
+#nexaMessengerPage .msg-brand{gap:10px}
+#nexaMessengerPage .msg-logo{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;font-size:23px;font-weight:900;background:linear-gradient(135deg,#a855f7,#6d28d9)}
+#nexaMessengerPage .msg-brand-name{font-size:18px;font-weight:800}
+#nexaMessengerPage .msg-brand-sub{color:#b8a9d9;font-size:9px;letter-spacing:1.2px;margin-top:3px}
+#nexaMessengerPage .msg-header-actions{display:flex;gap:8px}
+#nexaMessengerPage .msg-icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid #393052;background:#211a37;color:white;font-size:19px}
+#nexaMessengerPage .msg-content{max-width:850px;margin:auto;padding:18px 14px}
+#nexaMessengerPage .msg-title-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+#nexaMessengerPage .msg-title{font-size:25px;font-weight:800}
+#nexaMessengerPage .msg-search{width:100%;background:#171329;border:1px solid #34294e;color:white;padding:13px 15px;border-radius:13px;outline:none;margin-bottom:15px;font-size:14px}
+#nexaMessengerPage .msg-tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:15px;padding-bottom:4px}
+#nexaMessengerPage .msg-tab{white-space:nowrap;border:1px solid #393052;background:#171329;color:#c9bddf;border-radius:20px;padding:9px 15px;font-size:12px}
+#nexaMessengerPage .msg-tab.active{background:linear-gradient(120deg,#9333ea,#6d28d9);color:white;border-color:transparent}
+#nexaMessengerPage .msg-panel{background:#131025;border:1px solid #2e2544;border-radius:16px;overflow:hidden}
+#nexaMessengerPage .msg-panel-heading{padding:14px;font-weight:700;border-bottom:1px solid #302643;display:flex;justify-content:space-between}
+#nexaMessengerPage .msg-person{display:flex;align-items:center;gap:12px;padding:13px;border-bottom:1px solid #29213b;cursor:pointer}
+#nexaMessengerPage .msg-person:hover{background:#211a37}
+#nexaMessengerPage .msg-avatar{width:46px;height:46px;min-width:46px;border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:800;background:linear-gradient(135deg,#9333ea,#4c1d95);position:relative;overflow:hidden}
+#nexaMessengerPage .msg-avatar img{width:100%;height:100%;object-fit:cover}
+#nexaMessengerPage .msg-online{width:11px;height:11px;background:#22c55e;border:2px solid #131025;border-radius:50%;position:absolute;right:0;bottom:1px}
+#nexaMessengerPage .msg-person-info{min-width:0;flex:1}
+#nexaMessengerPage .msg-person-name{font-size:14px;font-weight:700;margin-bottom:5px}
+#nexaMessengerPage .msg-last{color:#a99fbd;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#nexaMessengerPage .msg-time{font-size:10px;color:#9b8db5;white-space:nowrap}
+#nexaMessengerPage .msg-count{background:#9333ea;color:white;min-width:19px;height:19px;border-radius:20px;display:inline-grid;place-items:center;font-size:10px}
+#nexaMessengerPage .msg-empty{text-align:center;padding:35px 15px;color:#a99fbd;font-size:13px}
+#nexaMessengerPage .msg-primary{border:0;border-radius:10px;padding:10px 15px;color:white;background:linear-gradient(120deg,#9333ea,#6d28d9);font-weight:700;font-size:12px}
+#nexaMessengerPage .msg-secondary{border:1px solid #4b3a68;border-radius:10px;padding:9px 12px;color:white;background:#211a37;font-size:12px}
+#nexaMessengerPage .msg-request-actions{display:flex;gap:6px;margin-top:8px}
+#nexaMessengerPage .msg-chat-screen{display:none;position:fixed;inset:0;z-index:100;background:#090817;flex-direction:column}
+#nexaMessengerPage .msg-chat-top{padding:12px;background:#151027;border-bottom:1px solid #302643;display:flex;align-items:center;gap:10px}
+#nexaMessengerPage .msg-chat-top-info{flex:1;min-width:0}
+#nexaMessengerPage .msg-chat-top-name{font-size:14px;font-weight:700}
+#nexaMessengerPage .msg-chat-top-status{color:#a99fbd;font-size:11px;margin-top:4px}
+#nexaMessengerPage .msg-chat-actions{display:flex;gap:6px}
+#nexaMessengerPage .msg-chat-actions button{background:#251d3b;border:1px solid #403253;color:white;border-radius:50%;width:34px;height:34px}
+#nexaMessengerPage .msg-chat-body{flex:1;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:10px}
+#nexaMessengerPage .msg-bubble{max-width:78%;padding:11px 13px;border-radius:16px;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+#nexaMessengerPage .msg-bubble.received{background:#211a37;border:1px solid #382b50;align-self:flex-start;border-bottom-left-radius:4px}
+#nexaMessengerPage .msg-bubble.sent{background:linear-gradient(130deg,#9333ea,#6d28d9);align-self:flex-end;border-bottom-right-radius:4px}
+#nexaMessengerPage .msg-bubble small{display:block;text-align:right;opacity:.7;font-size:9px;margin-top:5px}
+#nexaMessengerPage .msg-chat-compose{padding:10px;background:#151027;border-top:1px solid #302643;display:flex;gap:7px;align-items:center}
+#nexaMessengerPage .msg-chat-compose input{flex:1;min-width:0;background:#211a37;border:1px solid #443456;border-radius:22px;padding:12px 15px;color:white;outline:none}
+#nexaMessengerPage .msg-send{width:42px;height:42px;border:0;border-radius:50%;color:white;background:linear-gradient(135deg,#9333ea,#6d28d9);font-size:18px}
+#nexaMessengerPage .msg-compose-extra{background:transparent;border:0;color:#c4a5fd;font-size:20px;padding:5px}
+#nexaMessengerPage .msg-footer{text-align:center;color:#8e829f;padding:20px 10px;font-size:10px;line-height:1.8}
+#nexaMessengerPage .msg-footer strong{color:#b58aff}
+#nexaMessengerPage .msg-modal{display:none;position:fixed;inset:0;z-index:120;background:#000b;align-items:center;justify-content:center;padding:18px}
+#nexaMessengerPage .msg-modal-card{background:#171329;border:1px solid #493565;border-radius:17px;padding:20px;width:100%;max-width:380px}
+#nexaMessengerPage .msg-modal-card h3{margin:0 0 14px}
+#nexaMessengerPage .msg-modal-card input{width:100%;padding:12px;background:#090817;color:white;border:1px solid #493565;border-radius:10px;margin-bottom:12px}
+#nexaMessengerPage .msg-modal-buttons{display:flex;gap:8px;justify-content:flex-end}
+#nexaMessengerPage .msg-file{display:none}
+@media(min-width:650px){#nexaMessengerPage .msg-content{padding:24px}#nexaMessengerPage .msg-chat-screen{left:auto;width:min(100%,650px);border-left:1px solid #493565}}
 </style>
 
-<section id="nexaMessengerPage">
+<section id="nexaMessengerPage" class="page">
 
   <header class="msg-header">
     <div class="msg-header-row">
@@ -1642,9 +1342,7 @@ window.addEventListener("load", function() {
       <button class="msg-primary" onclick="nexaOpenNewChat()">＋ New Chat</button>
     </div>
 
-    <input id="nexaMsgSearch" class="msg-search"
-      placeholder="Search chats, friends..."
-      oninput="nexaRenderMessenger()">
+    <input id="nexaMsgSearch" class="msg-search" placeholder="Search chats, friends..." oninput="nexaRenderMessenger()">
 
     <div class="msg-tabs">
       <button class="msg-tab active" onclick="nexaMessengerTab('chats',this)">Chats</button>
@@ -1662,12 +1360,11 @@ window.addEventListener("load", function() {
     </div>
   </main>
 
-  <div class="msg-footer">
+  <footer class="msg-footer">
     © Copyright 2026 NEXA SOCIAL. All Rights Reserved.<br>
     Made by <strong>SHANZ TECHNOLOGY</strong>
-  </div>
+  </footer>
 
-  <!-- FULL CHAT WINDOW -->
   <div class="msg-chat-screen" id="nexaChatScreen">
     <div class="msg-chat-top">
       <button class="msg-icon-btn" onclick="nexaCloseChat()">‹</button>
@@ -1688,20 +1385,18 @@ window.addEventListener("load", function() {
     <div class="msg-chat-compose">
       <button class="msg-compose-extra" onclick="nexaAddEmoji()">☺</button>
       <button class="msg-compose-extra" onclick="nexaAttachFile()">＋</button>
-      <input id="nexaChatInput" placeholder="Write a message..."
-        onkeydown="if(event.key==='Enter')nexaSendMessage()">
+      <input id="nexaChatInput" placeholder="Write a message..." onkeydown="if(event.key==='Enter')nexaSendMessage()">
       <button class="msg-send" onclick="nexaSendMessage()">➤</button>
+      <input type="file" id="nexaChatFile" class="msg-file" accept="image/*,.pdf,.doc,.docx" onchange="nexaFileSelected(event)">
     </div>
   </div>
 
-  <!-- NEW CHAT / FRIEND SEARCH MODAL -->
   <div class="msg-modal" id="nexaNewChatModal">
     <div class="msg-modal-card">
       <h3>Find a NEXA Friend</h3>
       <input id="nexaNewFriendName" placeholder="Enter User ID or username">
       <p style="font-size:11px;color:#a99fbd;line-height:1.5">
-        Demo mode: enter a name to create a sample friend request.
-        Real user search will work after backend connection.
+        Demo mode: enter a name to create a sample friend request. Real user search needs backend connection.
       </p>
       <div class="msg-modal-buttons">
         <button class="msg-secondary" onclick="nexaCloseNewChat()">Cancel</button>
@@ -1714,69 +1409,80 @@ window.addEventListener("load", function() {
 
 <script>
 (function(){
-  const STORE = "nexa_messenger_demo_v1";
+  const STORE="nexa_messenger_demo_v2";
 
-  let data = {
-    chats: [
-      {id:1,name:"NEXA Support",last:"Welcome to NEXA Messenger!",time:"Now",online:true,unread:1,messages:[
-        {text:"Welcome to NEXA SOCIAL Messenger!",mine:false,time:"Now"}
-      ]}
-    ],
-    friends: [
-      {id:1,name:"NEXA Support",online:true}
-    ],
-    requests: [],
-    sent: [],
-    nextId: 2
+  let data={
+    chats:[{
+      id:1,name:"NEXA Support",online:true,unread:1,
+      messages:[{text:"Welcome to NEXA SOCIAL Messenger!",mine:false,time:"Now"}]
+    }],
+    friends:[{id:1,name:"NEXA Support",online:true}],
+    requests:[],
+    sent:[],
+    nextId:2
   };
 
-  try {
-    const saved = localStorage.getItem(STORE);
-    if(saved) data = JSON.parse(saved);
-  } catch(e) {}
+  try{
+    const saved=localStorage.getItem(STORE);
+    if(saved){
+      const parsed=JSON.parse(saved);
+      if(parsed && Array.isArray(parsed.chats) && Array.isArray(parsed.friends)){
+        data={...data,...parsed};
+        data.requests=Array.isArray(data.requests)?data.requests:[];
+        data.sent=Array.isArray(data.sent)?data.sent:[];
+      }
+    }
+  }catch(e){}
 
-  let currentTab = "chats";
-  let activeChatId = null;
+  let currentTab="chats";
+  let activeChatId=null;
 
   function save(){
-    try { localStorage.setItem(STORE,JSON.stringify(data)); } catch(e){}
+    try{localStorage.setItem(STORE,JSON.stringify(data));}catch(e){}
   }
 
   function safe(value){
-    return String(value).replace(/[&<>"']/g, c => ({
+    return String(value).replace(/[&<>"']/g,c=>({
       "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
     }[c]));
   }
 
   function initials(name){
     return String(name).trim().split(/\s+/).slice(0,2)
-      .map(x=>x.charAt(0).toUpperCase()).join("") || "N";
+      .map(x=>x.charAt(0).toUpperCase()).join("")||"N";
   }
 
-  window.showMessage = function(){
-    if(typeof showPage === "function"){
-      showPage("nexaMessengerPage");
-    } else {
-      document.querySelectorAll(".page").forEach(p=>p.style.display="none");
-      const home=document.getElementById("homeDashboardPage");
-      if(home) home.style.display="none";
-      document.getElementById("nexaMessengerPage").style.display="block";
+  function byId(id){
+    return data.chats.find(c=>String(c.id)===String(id));
+  }
+
+  function getTime(){
+    return new Date().toLocaleTimeString([],{
+      hour:"2-digit",minute:"2-digit"
+    });
+  }
+
+  window.nexaShowMessenger=function(){
+    if(typeof window.showPage==="function"){
+      window.showPage("nexaMessengerPage");
+    }else{
+      document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+      document.getElementById("nexaMessengerPage").classList.add("active");
     }
-    document.getElementById("nexaMessengerPage").style.display="block";
+    document.getElementById("nexaMessengerPage").classList.add("active");
     nexaRenderMessenger();
   };
 
-  window.nexaMessengerTab = function(tab,button){
+  window.nexaMessengerTab=function(tab,button){
     currentTab=tab;
-    document.querySelectorAll("#nexaMessengerPage .msg-tab")
-      .forEach(b=>b.classList.remove("active"));
-    if(button) button.classList.add("active");
+    document.querySelectorAll("#nexaMessengerPage .msg-tab").forEach(b=>b.classList.remove("active"));
+    if(button)button.classList.add("active");
     nexaRenderMessenger();
   };
 
-  window.nexaRenderMessenger = function(){
+  window.nexaRenderMessenger=function(){
     const list=document.getElementById("nexaMsgList");
-    if(!list) return;
+    if(!list)return;
 
     const search=(document.getElementById("nexaMsgSearch").value||"").toLowerCase();
     let items=[],title="";
@@ -1784,13 +1490,13 @@ window.addEventListener("load", function() {
     if(currentTab==="chats"){
       title="Recent Chats";
       items=data.chats.filter(x=>x.name.toLowerCase().includes(search));
-    } else if(currentTab==="friends"){
+    }else if(currentTab==="friends"){
       title="Your Friends";
       items=data.friends.filter(x=>x.name.toLowerCase().includes(search));
-    } else if(currentTab==="requests"){
+    }else if(currentTab==="requests"){
       title="Friend Requests";
       items=data.requests.filter(x=>x.name.toLowerCase().includes(search));
-    } else {
+    }else{
       title="Sent Requests";
       items=data.sent.filter(x=>x.name.toLowerCase().includes(search));
     }
@@ -1804,26 +1510,33 @@ window.addEventListener("load", function() {
     }
 
     list.innerHTML=items.map(person=>{
-      const chat=data.chats.find(c=>c.id===person.id);
-      const last=chat && chat.messages.length
-        ? chat.messages[chat.messages.length-1].text
-        : (currentTab==="requests"?"Wants to connect with you":
-           currentTab==="sent"?"Request sent":"Start a conversation");
+      const chat=byId(person.id);
+      const last=chat&&chat.messages.length
+        ?chat.messages[chat.messages.length-1].text
+        :(currentTab==="requests"?"Wants to connect with you":
+          currentTab==="sent"?"Request sent":"Start a conversation");
 
       let extra="";
       if(currentTab==="requests"){
         extra='<div class="msg-request-actions">'+
-          '<button class="msg-primary" onclick="nexaAcceptRequest('+person.id+')">Accept</button>'+
-          '<button class="msg-secondary" onclick="nexaRejectRequest('+person.id+')">Reject</button>'+
-          '</div>';
-      } else if(currentTab==="sent"){
-        extra='<div class="msg-request-actions"><button class="msg-secondary" onclick="nexaCancelRequest('+person.id+')">Cancel Request</button></div>';
+          '<button class="msg-primary" onclick="event.stopPropagation();nexaAcceptRequest('+Number(person.id)+')">Accept</button>'+
+          '<button class="msg-secondary" onclick="event.stopPropagation();nexaRejectRequest('+Number(person.id)+')">Reject</button></div>';
+      }else if(currentTab==="sent"){
+        extra='<div class="msg-request-actions"><button class="msg-secondary" onclick="event.stopPropagation();nexaCancelRequest('+Number(person.id)+')">Cancel Request</button></div>';
       }
 
-      return '<div class="msg-person" onclick="'+
-        (currentTab==="chats"?'nexaOpenChat('+person.id+')':
-         currentTab==="friends"?'nexaOpenFriendChat('+person.id+')':'')+'">'+
-        '<div class="msg-avatar">'+safe(initials(person.name))+
+      const action=currentTab==="chats"
+        ?"nexaOpenChat("+Number(person.id)+")"
+        :currentTab==="friends"
+        ?"nexaOpenFriendChat("+Number(person.id)+")"
+        :"";
+
+      const avatar=person.photo
+        ?'<img src="'+safe(person.photo)+'" alt="">'
+        :safe(initials(person.name));
+
+      return '<div class="msg-person" '+(action?'onclick="'+action+'"':'')+'>'+
+        '<div class="msg-avatar">'+avatar+
         (person.online?'<span class="msg-online"></span>':'')+'</div>'+
         '<div class="msg-person-info"><div class="msg-person-name">'+safe(person.name)+'</div>'+
         '<div class="msg-last">'+safe(last)+'</div>'+extra+'</div>'+
@@ -1835,7 +1548,9 @@ window.addEventListener("load", function() {
   window.nexaOpenNewChat=function(){
     document.getElementById("nexaNewChatModal").style.display="flex";
     document.getElementById("nexaNewFriendName").value="";
+    document.getElementById("nexaNewFriendName").focus();
   };
+
   window.nexaCloseNewChat=function(){
     document.getElementById("nexaNewChatModal").style.display="none";
   };
@@ -1844,11 +1559,10 @@ window.addEventListener("load", function() {
     const field=document.getElementById("nexaNewFriendName");
     const name=field.value.trim();
     if(!name){alert("Enter a username or User ID first.");return;}
-    if(data.friends.some(x=>x.name.toLowerCase()===name.toLowerCase()) ||
-       data.sent.some(x=>x.name.toLowerCase()===name.toLowerCase())){
-      alert("This person is already your friend or request is pending.");
-      return;
-    }
+
+    const exists=[...data.friends,...data.sent].some(x=>x.name.toLowerCase()===name.toLowerCase());
+    if(exists){alert("This person is already your friend or request is pending.");return;}
+
     data.sent.push({id:data.nextId++,name:name,online:false});
     save();
     nexaCloseNewChat();
@@ -1864,11 +1578,13 @@ window.addEventListener("load", function() {
     save();
     nexaRenderMessenger();
   };
+
   window.nexaRejectRequest=function(id){
     data.requests=data.requests.filter(x=>x.id!==id);
     save();
     nexaRenderMessenger();
   };
+
   window.nexaCancelRequest=function(id){
     data.sent=data.sent.filter(x=>x.id!==id);
     save();
@@ -1876,11 +1592,11 @@ window.addEventListener("load", function() {
   };
 
   window.nexaOpenFriendChat=function(id){
-    let chat=data.chats.find(x=>x.id===id);
+    let chat=byId(id);
     if(!chat){
       const friend=data.friends.find(x=>x.id===id);
       if(!friend)return;
-      chat={...friend,last:"",time:"Now",unread:0,messages:[]};
+      chat={...friend,messages:[],unread:0};
       data.chats.unshift(chat);
       save();
     }
@@ -1888,7 +1604,7 @@ window.addEventListener("load", function() {
   };
 
   window.nexaOpenChat=function(id){
-    const chat=data.chats.find(x=>x.id===id);
+    const chat=byId(id);
     if(!chat)return;
     activeChatId=id;
     chat.unread=0;
@@ -1907,15 +1623,17 @@ window.addEventListener("load", function() {
   };
 
   window.nexaRenderChat=function(){
-    const chat=data.chats.find(x=>x.id===activeChatId);
+    const chat=byId(activeChatId);
     const body=document.getElementById("nexaChatMessages");
     if(!chat||!body)return;
+
     body.innerHTML=chat.messages.map((m,i)=>
       '<div class="msg-bubble '+(m.mine?"sent":"received")+'">'+
       safe(m.text)+'<small>'+safe(m.time)+(m.mine?" · ✓✓":"")+'</small>'+
       (m.mine?'<button style="display:block;background:transparent;border:0;color:#eadcff;font-size:10px;padding:4px 0" onclick="nexaDeleteMessage('+i+')">Delete</button>':'')+
       '</div>'
     ).join("");
+
     body.scrollTop=body.scrollHeight;
   };
 
@@ -1923,12 +1641,11 @@ window.addEventListener("load", function() {
     const input=document.getElementById("nexaChatInput");
     const text=input.value.trim();
     if(!text||!activeChatId)return;
-    const chat=data.chats.find(x=>x.id===activeChatId);
+
+    const chat=byId(activeChatId);
     if(!chat)return;
-    const time=new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
-    chat.messages.push({text:text,mine:true,time:time});
-    chat.last=text;
-    chat.time=time;
+
+    chat.messages.push({text:text,mine:true,time:getTime()});
     input.value="";
     save();
     nexaRenderChat();
@@ -1936,15 +1653,45 @@ window.addEventListener("load", function() {
   };
 
   window.nexaDeleteMessage=function(index){
-    const chat=data.chats.find(x=>x.id===activeChatId);
+    const chat=byId(activeChatId);
     if(!chat)return;
     if(!confirm("Delete this demo message?"))return;
     chat.messages.splice(index,1);
-    chat.last=chat.messages.length?chat.messages[chat.messages.length-1].text:"";
     save();
     nexaRenderChat();
     nexaRenderMessenger();
   };
 
   window.nexaAddEmoji=function(){
-    const input=document.get
+    const input=document.getElementById("nexaChatInput");
+    input.value+=" 😊";
+    input.focus();
+  };
+
+  window.nexaAttachFile=function(){
+    document.getElementById("nexaChatFile").click();
+  };
+
+  window.nexaFileSelected=function(event){
+    const file=event.target.files[0];
+    if(!file)return;
+    alert("Selected file: "+file.name+". Actual file sending will be enabled after backend connection.");
+    event.target.value="";
+  };
+
+  window.nexaChatAction=function(action){
+    if(action==="more"){
+      alert("More chat options will be added in a future step.");
+    }else{
+      alert("Voice and video calls need a real-time backend connection.");
+    }
+  };
+
+  window.nexaMessengerSettings=function(){
+    alert("Messenger settings will be added in a future development step.");
+  };
+
+  // Initial display when the Messenger page is opened
+  nexaRenderMessenger();
+})();
+</script>
