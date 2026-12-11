@@ -2380,3 +2380,309 @@ window.addEventListener("load", function() {
 
 </style>
 <!-- END NEXA SOCIAL MESSENGER -->
+
+<!-- ==========================================
+ NEXA SOCIAL - NOTIFICATION PAGE
+========================================== -->
+
+<style>
+#nexaNotificationPage.page{
+  display:none;
+  min-height:100vh;
+  background:#090817;
+  color:white;
+  font-family:Arial,sans-serif;
+  padding-bottom:25px;
+  overflow-x:hidden;
+}
+#nexaNotificationPage.page.active{display:block}
+#nexaNotificationPage *{box-sizing:border-box}
+#nexaNotificationPage button{font-family:inherit;cursor:pointer}
+
+#nexaNotificationPage .not-header{
+  position:sticky;top:0;z-index:50;
+  background:#100d25;
+  border-bottom:1px solid #302348;
+  padding:13px 15px;
+}
+#nexaNotificationPage .not-head-row{
+  display:flex;align-items:center;
+  justify-content:space-between;gap:10px;
+  max-width:850px;margin:auto;
+}
+#nexaNotificationPage .not-brand{
+  display:flex;align-items:center;gap:10px;
+}
+#nexaNotificationPage .not-logo{
+  width:46px;height:46px;min-width:46px;
+  border-radius:14px;
+  display:grid;place-items:center;
+  font-size:27px;font-weight:900;
+  background:linear-gradient(135deg,#a855f7,#6d28d9);
+}
+#nexaNotificationPage .not-brand-name{
+  font-size:19px;font-weight:800;
+}
+#nexaNotificationPage .not-brand-sub{
+  color:#b8a9d9;font-size:9px;
+  letter-spacing:1.3px;margin-top:4px;
+}
+#nexaNotificationPage .not-icon{
+  width:40px;height:40px;border-radius:50%;
+  border:1px solid #393052;
+  background:#211a37;color:white;font-size:20px;
+}
+#nexaNotificationPage .not-content{
+  max-width:850px;margin:auto;padding:22px 14px;
+}
+#nexaNotificationPage .not-title-row{
+  display:flex;align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;gap:10px;margin-bottom:18px;
+}
+#nexaNotificationPage .not-title{
+  font-size:26px;font-weight:800;
+}
+#nexaNotificationPage .not-mark{
+  border:1px solid #493565;
+  background:#211a37;color:#d8b4fe;
+  padding:10px 12px;border-radius:10px;font-size:11px;
+}
+#nexaNotificationPage .not-tabs{
+  display:flex;gap:8px;margin-bottom:15px;
+}
+#nexaNotificationPage .not-tab{
+  flex:1;min-width:0;padding:11px 8px;
+  border-radius:20px;border:1px solid #393052;
+  background:#171329;color:#c9bddf;font-size:12px;
+}
+#nexaNotificationPage .not-tab.active{
+  background:linear-gradient(120deg,#9333ea,#6d28d9);
+  color:white;border-color:transparent;
+}
+#nexaNotificationPage .not-list{
+  border:1px solid #302348;
+  border-radius:15px;overflow:hidden;
+  background:#131025;
+}
+#nexaNotificationPage .not-item{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:15px 12px;
+  border-bottom:1px solid #29213b;
+  cursor:pointer;
+}
+#nexaNotificationPage .not-item:last-child{border-bottom:0}
+#nexaNotificationPage .not-item.unread{
+  background:#1b1430;
+}
+#nexaNotificationPage .not-symbol{
+  width:43px;height:43px;min-width:43px;
+  display:grid;place-items:center;
+  border-radius:50%;font-size:20px;
+  background:#30204e;
+}
+#nexaNotificationPage .not-info{flex:1;min-width:0}
+#nexaNotificationPage .not-heading{
+  font-size:13px;font-weight:700;margin-bottom:5px;
+}
+#nexaNotificationPage .not-message{
+  color:#b6abc9;font-size:12px;line-height:1.5;
+}
+#nexaNotificationPage .not-time{
+  color:#8f83a5;font-size:10px;margin-top:7px;
+}
+#nexaNotificationPage .not-dot{
+  width:8px;height:8px;min-width:8px;
+  background:#a855f7;border-radius:50%;margin-top:5px;
+}
+#nexaNotificationPage .not-empty{
+  padding:35px 15px;text-align:center;
+  color:#a99fbd;font-size:13px;
+}
+#nexaNotificationPage .not-footer{
+  text-align:center;color:#8e829f;
+  padding:22px 10px;font-size:11px;line-height:1.9;
+}
+#nexaNotificationPage .not-footer strong{color:#b58aff}
+
+@media(max-width:420px){
+  #nexaNotificationPage .not-brand-name{font-size:17px}
+  #nexaNotificationPage .not-brand-sub{font-size:8px}
+  #nexaNotificationPage .not-content{padding:20px 11px}
+  #nexaNotificationPage .not-title{font-size:24px}
+  #nexaNotificationPage .not-tabs{gap:6px}
+  #nexaNotificationPage .not-tab{font-size:11px;padding:10px 5px}
+}
+</style>
+
+<section id="nexaNotificationPage" class="page">
+
+  <header class="not-header">
+    <div class="not-head-row">
+      <div class="not-brand">
+        <div class="not-logo">N</div>
+        <div>
+          <div class="not-brand-name">NEXA SOCIAL</div>
+          <div class="not-brand-sub">SOCIAL SUPPORT PLATFORM</div>
+        </div>
+      </div>
+      <button class="not-icon" onclick="nexaNotificationHome()" title="Home">⌂</button>
+    </div>
+  </header>
+
+  <main class="not-content">
+
+    <div class="not-title-row">
+      <div class="not-title">Notifications</div>
+      <button class="not-mark" onclick="nexaMarkAllRead()">✓ Mark All Read</button>
+    </div>
+
+    <div class="not-tabs">
+      <button class="not-tab active" onclick="nexaNotificationTab('all',this)">All</button>
+      <button class="not-tab" onclick="nexaNotificationTab('unread',this)">Unread</button>
+    </div>
+
+    <div class="not-list" id="nexaNotificationList"></div>
+
+  </main>
+
+  <footer class="not-footer">
+    © Copyright 2026 NEXA SOCIAL. All Rights Reserved.<br>
+    Made by <strong>SHANZ TECHNOLOGY</strong>
+  </footer>
+
+</section>
+
+<script>
+(function(){
+
+  const KEY="nexa_notifications_demo_v1";
+
+  let notifications=[
+    {
+      id:1,type:"system",icon:"🔔",
+      title:"Welcome to NEXA SOCIAL",
+      message:"Welcome! Your NEXA notification center is ready.",
+      time:"Just now",read:false
+    },
+    {
+      id:2,type:"message",icon:"💬",
+      title:"New Message",
+      message:"Your Messenger section is ready to use in demo mode.",
+      time:"Just now",read:false
+    },
+    {
+      id:3,type:"friend",icon:"👥",
+      title:"Friend Requests",
+      message:"Friend request notifications will appear here.",
+      time:"Today",read:true
+    }
+  ];
+
+  try{
+    const saved=localStorage.getItem(KEY);
+    if(saved){
+      const parsed=JSON.parse(saved);
+      if(Array.isArray(parsed))notifications=parsed;
+    }
+  }catch(e){}
+
+  let filter="all";
+
+  function save(){
+    try{
+      localStorage.setItem(KEY,JSON.stringify(notifications));
+    }catch(e){}
+  }
+
+  function safe(value){
+    return String(value??"").replace(/[&<>"']/g,c=>({
+      "&":"&amp;","<":"&lt;",">":"&gt;",
+      '"':"&quot;","'":"&#39;"
+    }[c]));
+  }
+
+  window.nexaShowNotifications=function(){
+    if(typeof window.showPage==="function"){
+      window.showPage("nexaNotificationPage");
+    }else{
+      document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+      document.getElementById("nexaNotificationPage").classList.add("active");
+    }
+    document.getElementById("nexaNotificationPage").classList.add("active");
+    nexaRenderNotifications();
+  };
+
+  window.nexaNotificationHome=function(){
+    if(typeof window.showPage==="function"){
+      window.showPage("homeDashboardPage");
+    }else{
+      document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+      const home=document.getElementById("homeDashboardPage");
+      if(home)home.classList.add("active");
+    }
+  };
+
+  window.nexaNotificationTab=function(value,button){
+    filter=value;
+    document.querySelectorAll("#nexaNotificationPage .not-tab")
+      .forEach(b=>b.classList.remove("active"));
+    if(button)button.classList.add("active");
+    nexaRenderNotifications();
+  };
+
+  window.nexaRenderNotifications=function(){
+    const list=document.getElementById("nexaNotificationList");
+    if(!list)return;
+
+    const items=notifications.filter(n=>
+      filter==="all" || !n.read
+    );
+
+    if(!items.length){
+      list.innerHTML='<div class="not-empty">No notifications here.</div>';
+      return;
+    }
+
+    list.innerHTML=items.map(n=>
+      '<div class="not-item '+(!n.read?'unread':'')+'" onclick="nexaOpenNotification('+Number(n.id)+')">'+
+        '<div class="not-symbol">'+safe(n.icon)+'</div>'+
+        '<div class="not-info">'+
+          '<div class="not-heading">'+safe(n.title)+'</div>'+
+          '<div class="not-message">'+safe(n.message)+'</div>'+
+          '<div class="not-time">'+safe(n.time)+'</div>'+
+        '</div>'+
+        (!n.read?'<span class="not-dot"></span>':'')+
+      '</div>'
+    ).join("");
+  };
+
+  window.nexaMarkAllRead=function(){
+    notifications.forEach(n=>n.read=true);
+    save();
+    nexaRenderNotifications();
+  };
+
+  window.nexaOpenNotification=function(id){
+    const item=notifications.find(n=>n.id===id);
+    if(!item)return;
+
+    item.read=true;
+    save();
+    nexaRenderNotifications();
+
+    if(item.type==="message" && typeof window.nexaShowMessenger==="function"){
+      window.nexaShowMessenger();
+    }else if(item.type==="friend" && typeof window.nexaShowMessenger==="function"){
+      window.nexaShowMessenger();
+    }
+  };
+
+  save();
+  nexaRenderNotifications();
+
+})();
+</script>
+
+<!-- END NOTIFICATION PAGE -->
+onclick="nexaShowNotifications()"
