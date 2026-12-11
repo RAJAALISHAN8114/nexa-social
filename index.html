@@ -2922,3 +2922,67 @@ window.addEventListener("load", function() {
 </script>
 
 <!-- END NOTIFICATION PAGE -->
+<style>
+/* NEXA NOTIFICATION MOBILE LAYOUT FIX */
+#nexaNotificationPage,
+#nexaNotificationPage * {
+  box-sizing: border-box;
+}
+
+#nexaNotificationPage .not-content {
+  display: block !important;
+  width: 100% !important;
+  max-width: 850px !important;
+  margin: 0 auto !important;
+}
+
+#nexaNotificationPage .not-title-row {
+  display: flex !important;
+  width: 100% !important;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+#nexaNotificationPage .not-list {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+#nexaNotificationPage .not-item {
+  display: flex !important;
+  width: 100% !important;
+  min-width: 0;
+}
+
+#nexaNotificationPage .not-info {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+@media(max-width:600px) {
+  #nexaNotificationPage .not-content {
+    padding: 18px 14px !important;
+  }
+
+  #nexaNotificationPage .not-title {
+    font-size: 23px;
+  }
+
+  #nexaNotificationPage .not-list {
+    width: 100% !important;
+  }
+
+  #nexaNotificationPage .not-item {
+    padding: 14px 10px;
+  }
+
+  #nexaNotificationPage .not-message {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+}
+ </style>
