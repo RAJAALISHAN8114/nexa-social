@@ -855,6 +855,7 @@ footer strong{color:#c4b5fd}
   line-height: 1.8;
 }
 
+/
 /* FACEBOOK-STYLE BOTTOM NAVIGATION */
 #homeDashboardPage .bottom-nav {
   flex: 0 0 auto;
@@ -870,9 +871,9 @@ footer strong{color:#c4b5fd}
 }
 
 #homeDashboardPage .bottom-nav-button {
-  flex: 1;
+  flex: 1 1 0;
   min-width: 0;
-  min-height: 58px;
+  height: 62px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -882,26 +883,35 @@ footer strong{color:#c4b5fd}
   border: 0;
   color: #a9a4bb;
   font-size: 11px;
+  cursor: pointer;
+  overflow: hidden;
 }
 
 #homeDashboardPage .bottom-nav-button svg {
-  width: 23px;
-  height: 23px;
-  fill: none;
+  display: block;
+  width: 23px !important;
+  height: 23px !important;
+  min-width: 23px;
+  max-width: 23px;
+  fill: none !important;
   stroke: currentColor;
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+#homeDashboardPage .bottom-nav-button span {
+  display: block;
+  font-size: 9px;
+  line-height: 12px;
+  white-space: nowrap;
 }
 
 #homeDashboardPage .bottom-nav-button.active {
   color: #a879ff;
-}
-</style>
-
-<section id="homeDashboardPage" class="page">
-
-  <!-- FIXED TOP HEADER -->
+ }
+ <!-- FIXED TOP HEADER -->
   <header class="home-header" id="homeHeader">
     <div class="small-logo">N</div>
 
